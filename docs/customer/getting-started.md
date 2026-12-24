@@ -1,4 +1,4 @@
-# Getting Started with Zeus OS
+# Getting Started with Zyvor Zyrion
 
 This guide gets a customer from “I have a URL” to first useful work in the web dashboard.
 
@@ -6,8 +6,8 @@ This guide gets a customer from “I have a URL” to first useful work in the w
 
 | Requirement | Notes |
 |-------------|--------|
-| Kubernetes cluster with **KubeVirt** installed | Zeus is day-2 ops — it does not bootstrap the cluster |
-| Reachable Zeus OS URL | Often `https://<host>:30050` (NodePort) or `https://<host>:5050` |
+| Kubernetes cluster with **KubeVirt** installed | Zyrion is day-2 ops — it does not bootstrap the cluster |
+| Reachable Zyvor Zyrion URL | Often `https://<host>:30050` (NodePort) or `https://<host>:5050` |
 | Login credentials | Provided by your platform admin (local / LDAP / SAML / OIDC) |
 | Browser | Modern Chromium, Firefox, or Safari. **HTTPS required for in-browser VNC** |
 
@@ -19,7 +19,7 @@ Optional: `kubectl` access is not required for normal UI work.
 2. If the browser warns about a self-signed certificate, confirm with your admin, then proceed (or install the org CA).
 3. You should land on login, or directly on **Home** (`/`) if auth is disabled in a lab.
 
-**Common mistake:** Port **5092** is GuestKit / Machina territory on some Zyvor stacks — not Zeus OS. Prefer the URL that ends in the Zeus NodePort (often **30050**) or the documented ingress host.
+**Common mistake:** Port **5092** is GuestKit / Machina territory on some Zyvor stacks — not Zyvor Zyrion. Prefer the URL that ends in the Zyrion NodePort (often **30050**) or the documented ingress host.
 
 ## 2. Sign in
 
@@ -30,11 +30,11 @@ Auth depends on how the deployment is configured:
 | Local users | Username + password from your admin |
 | LDAP / Active Directory | Corporate directory credentials |
 | SAML / OIDC | “Sign in with …” → identity provider |
-| Lab only | `ZEUS_OS_NO_AUTH` — no login (never use in production) |
+| Lab only | `ZYRION_NO_AUTH` — no login (never use in production) |
 
 API automation uses bearer tokens / API keys from **Settings → API access** or Users & access — not the guest OS password.
 
-Windows **RDP** prompts for the **guest** credentials, not your Zeus login.
+Windows **RDP** prompts for the **guest** credentials, not your Zyrion login.
 
 ## 3. Orient yourself (60 seconds)
 
@@ -98,11 +98,11 @@ Same cluster, different surfaces. Neither is published as a download yet (see th
 
 ```bash
 # Terminal UI (k9s-style)
-zeus-os
-zeus-os production    # namespace filter
+zyrion
+zyrion production    # namespace filter
 
 # Headless CLI (examples depend on install path)
-zeus-os-cli --help
+zyrion-cli --help
 ```
 
 API: `/api/v1` on the same host as the dashboard. OpenAPI lives under **Developer Center** / **API Docs** (`/api-docs`).
@@ -114,7 +114,7 @@ API: `/api/v1` on the same host as the dashboard. OpenAPI lives under **Develope
 | VM operator | [Page guides — Core](pages/README.md#core) |
 | Platform admin | [Admin basics](admin-basics.md) |
 | Security / network | [PacketWolf](pages/more/packetwolf.md) |
-| Full capability map | [Feature Guide](../zeus-os-customer-feature-guide.md) |
+| Full capability map | [Feature Guide](../zyrion-customer-feature-guide.md) |
 
 ---
 

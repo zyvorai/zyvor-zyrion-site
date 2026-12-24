@@ -1,4 +1,4 @@
-# Zeus OS — Complete page index
+# Zyvor Zyrion — Complete page index
 
 Every navigable dashboard page from `ui/src/navigation/navConfig.ts`.
 Deep how-to guides exist for primary journeys under [`pages/`](pages/README.md);
@@ -132,4 +132,4 @@ Regenerate: `node scripts/customer-docs/generate-page-index.mjs`
 
 - [Customer docs home](README.md)
 - [Page-by-page guides](pages/README.md)
-- [Feature Guide](../zeus-os-customer-feature-guide.md)
+- [Feature Guide](../zyrion-customer-feature-guide.md)

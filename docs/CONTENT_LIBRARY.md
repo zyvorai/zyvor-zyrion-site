@@ -1,6 +1,6 @@
-# Content library: signed template bundles between Zeus instances
+# Content library: signed template bundles between Zyrion instances
 
-The content library moves VM templates from one Zeus instance to another as a
+The content library moves VM templates from one Zyrion instance to another as a
 single signed JSON file (a *bundle*). It is opt-in, additive and conservative:
 nothing is ever auto-approved, nothing existing is overwritten, and a bundle is
 only accepted when it is signed by a key you have chosen to trust.
@@ -12,7 +12,7 @@ Existing git sync (`POST /templates/sync-git`) is unchanged and independent.
 ```json
 {
   "format_version": 1,
-  "kind": "zeus-template-bundle",
+  "kind": "zyrion-template-bundle",
   "bundle_id": "bundle-<uuid>",
   "created_at": "2026-09-25T12:00:00+00:00",
   "source_instance": { "id": "<key id>", "name": "lab-a" },
@@ -48,7 +48,7 @@ Existing git sync (`POST /templates/sync-git`) is unchanged and independent.
 Signatures use **Ed25519**, so verification needs only a public key.
 
 * Each instance generates a signing key on first use and stores it in
-  `$ZEUS_OS_DATA_DIR/template-library-signing-key.json` with mode `0600`. It
+  `$ZYRION_DATA_DIR/template-library-signing-key.json` with mode `0600`. It
   is never returned by the API or logged. If the file exists but is unreadable
   the export fails; the key is never silently regenerated (that would change
   the instance's identity and break every peer that pinned it). **Back this
@@ -60,7 +60,7 @@ Signatures use **Ed25519**, so verification needs only a public key.
   only if that key is one of:
   1. this instance's own key (lets you re-import your own bundle),
   2. a key pinned by a visible **subscription**,
-  3. a key listed in `ZEUS_OS_LIBRARY_TRUSTED_KEYS` (comma separated
+  3. a key listed in `ZYRION_LIBRARY_TRUSTED_KEYS` (comma separated
      `<base64>` or `<label>=<base64>`).
 
   An unsigned bundle, a bundle signed by an unknown key, or a bundle that
@@ -90,7 +90,7 @@ as a second layer.
 
 | Rule | Behaviour |
 |------|-----------|
-| Status | Every imported template is `draft`, whatever `source_status` says. Approving is a separate, normal step. Drafts cannot be deployed to production namespaces, and elsewhere only when `ZEUS_OS_ALLOW_DRAFT_TEMPLATES=1`. |
+| Status | Every imported template is `draft`, whatever `source_status` says. Approving is a separate, normal step. Drafts cannot be deployed to production namespaces, and elsewhere only when `ZYRION_ALLOW_DRAFT_TEMPLATES=1`. |
 | Ownership | Created as ConfigMaps in the `namespace` you name (default `default`); tenant scope is enforced with the same namespace check as `POST /templates`. The namespace must already exist. |
 | Overwrite | Never. A name that exists in the target namespace, or that matches a built-in template (a same-named ConfigMap would shadow it), is **skipped** (`on_conflict: "skip"`, the default) or imported as `<name>-imported`, `-imported-2`, ... (`"rename"`). Creation uses Kubernetes create, so a race also cannot overwrite. |
 | Validation | Each template goes through `build_configmap_from_save`, the same code as `POST /templates` (cloud-init security scan, denylist, 128 KiB cloud-init cap), plus DNS-label names, label-safe `category`/`os_type`/`tags`, and numeric bounds (1-512 vCPU, memory up to 4096 GiB, disk up to 64 TiB). Invalid entries are reported and skipped; the rest still import. |
@@ -99,10 +99,10 @@ as a second layer.
 | Dry run | `"dry_run": true` verifies everything and returns the per-template plan without creating anything. |
 | Audit | Every export, subscribe, unsubscribe and real import is written to the remediation audit (`template_library.*`), including rejected bundles (bad signature, unknown signer, failed fetch). |
 
-Imported ConfigMaps carry the labels/annotations `zeus-os.io/imported=true`,
-`zeus-os.io/library-bundle-id`, `-source-instance`, `-signer-key-id`,
-`-content-sha256`, `-source-name`, `zeus-os.io/imported-by`,
-`zeus-os.io/imported-at`, and `zeus-os.io/author: library-import`.
+Imported ConfigMaps carry the labels/annotations `zyrion.zyvor.dev/imported=true`,
+`zyrion.zyvor.dev/library-bundle-id`, `-source-instance`, `-signer-key-id`,
+`-content-sha256`, `-source-name`, `zyrion.zyvor.dev/imported-by`,
+`zyrion.zyvor.dev/imported-at`, and `zyrion.zyvor.dev/author: library-import`.
 
 ## API
 
@@ -125,19 +125,19 @@ A template literally named `key` in a namespace named `library` is shadowed on
 Subscriptions are fetched by the server, so the URL is treated as hostile.
 The rules match the plugin registry:
 
-* `https` only, unless `ZEUS_OS_LIBRARY_ALLOW_HTTP=1`.
+* `https` only, unless `ZYRION_LIBRARY_ALLOW_HTTP=1`.
 * No credentials in the URL, no query string or fragment on the base URL.
 * Loopback, private, link-local (including `169.254.169.254`), CGNAT,
   unique-local and multicast addresses, single-label hosts and
   `.local`/`.internal`/`.svc`/`.cluster.local`/`.lan` names are refused unless
-  the exact host is listed in `ZEUS_OS_LIBRARY_ALLOW_PRIVATE_HOSTS`
+  the exact host is listed in `ZYRION_LIBRARY_ALLOW_PRIVATE_HOSTS`
   (comma separated).
 * The hostname is resolved by the server, every address is checked, and the
   connection is pinned to the checked addresses (defeats DNS rebinding).
 * Redirects are not followed. 15 second timeout. Body capped while streaming.
 
 The subscription bearer token is stored in
-`$ZEUS_OS_DATA_DIR/template-library-subscriptions.json` (mode `0600`) in clear
+`$ZYRION_DATA_DIR/template-library-subscriptions.json` (mode `0600`) in clear
 text, like other integration credentials in the JSON stores. Use a token with
 the least privilege that can read templates on the remote.
 
@@ -149,10 +149,10 @@ one created by a platform admin is shared.
 
 | Variable | Purpose |
 |----------|---------|
-| `ZEUS_OS_LIBRARY_ALLOW_HTTP` | `1` allows plain `http://` subscription URLs (default off). |
-| `ZEUS_OS_LIBRARY_ALLOW_PRIVATE_HOSTS` | Exact hosts exempt from the internal-address block. |
-| `ZEUS_OS_LIBRARY_TRUSTED_KEYS` | Extra trusted public keys (`<base64>` or `<label>=<base64>`), for uploaded bundles from instances you do not subscribe to. |
-| `ZEUS_OS_INSTANCE_NAME` | Human-readable name put in `source_instance.name` (default `zeus-os`). |
+| `ZYRION_LIBRARY_ALLOW_HTTP` | `1` allows plain `http://` subscription URLs (default off). |
+| `ZYRION_LIBRARY_ALLOW_PRIVATE_HOSTS` | Exact hosts exempt from the internal-address block. |
+| `ZYRION_LIBRARY_TRUSTED_KEYS` | Extra trusted public keys (`<base64>` or `<label>=<base64>`), for uploaded bundles from instances you do not subscribe to. |
+| `ZYRION_INSTANCE_NAME` | Human-readable name put in `source_instance.name` (default `zyrion`). |
 
 ## UI
 

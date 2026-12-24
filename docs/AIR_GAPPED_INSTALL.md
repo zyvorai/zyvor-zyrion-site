@@ -9,17 +9,17 @@ Read the prerequisites in [Install, upgrade and uninstall](customer/install.md) 
 On a connected machine:
 
 ```bash
-helm pull oci://ghcr.io/zyvorai/charts/zeus-os --version 0.5.1          # writes zeus-os-0.5.1.tgz
-docker pull --platform linux/amd64 ghcr.io/zyvorai/zeus-os-web:0.5.1
-docker save -o zeus-os-web-0.5.1.tar ghcr.io/zyvorai/zeus-os-web:0.5.1
+helm pull oci://ghcr.io/zyvorai/charts/zyrion --version 0.5.1          # writes zyrion-0.5.1.tgz
+docker pull --platform linux/amd64 ghcr.io/zyvorai/zyrion-web:0.5.1
+docker save -o zyrion-web-0.5.1.tar ghcr.io/zyvorai/zyrion-web:0.5.1
 ```
 
 Move both files into the enclave, then load the image and push it to your registry:
 
 ```bash
-docker load -i zeus-os-web-0.5.1.tar
-docker tag ghcr.io/zyvorai/zeus-os-web:0.5.1 REGISTRY/zeus-os-web:0.5.1
-docker push REGISTRY/zeus-os-web:0.5.1
+docker load -i zyrion-web-0.5.1.tar
+docker tag ghcr.io/zyvorai/zyrion-web:0.5.1 REGISTRY/zyrion-web:0.5.1
+docker push REGISTRY/zyrion-web:0.5.1
 ```
 
 ## Configure engines offline
@@ -38,8 +38,8 @@ config:
 ## Deploy
 
 ```bash
-helm install zeus-os ./zeus-os-0.5.1.tgz --namespace zeus-os --create-namespace \
-  --set image.repository=REGISTRY/zeus-os-web \
+helm install zyrion ./zyrion-0.5.1.tgz --namespace zyrion --create-namespace \
+  --set image.repository=REGISTRY/zyrion-web \
   --set config.dataVolumeType=pvc \
   --set-string config.localAuth.adminPassword='YOUR_PASSWORD'
 # add -f values-airgap.yaml if you configured engines
@@ -48,8 +48,8 @@ helm install zeus-os ./zeus-os-0.5.1.tgz --namespace zeus-os --create-namespace 
 ## Verification
 
 ```bash
-kubectl -n zeus-os rollout status deployment/zeus-os
-kubectl -n zeus-os port-forward svc/zeus-os 5050 &
+kubectl -n zyrion rollout status deployment/zyrion
+kubectl -n zyrion port-forward svc/zyrion 5050 &
 curl -k https://localhost:5050/health
 ```
 

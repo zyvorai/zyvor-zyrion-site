@@ -1,4 +1,4 @@
-# Zeus OS features
+# Zyvor Zyrion features
 
 Every feature in the current product, one by one: **146 features across 19 groups**. Features marked `Preview` or `Partial` have documented limits, stated in the row; unknown values are shown as unknown, never as zero.
 
@@ -41,7 +41,7 @@ _Create, run, migrate, and manage KubeVirt virtual machines at fleet scale witho
 | **VM Clone & Compare** | Clone VMs from running state or snapshots and diff two VMs' configuration side by side. |
 | **VM Health & Repair** | Per-VM health scoring plus guided repair actions for stuck, unschedulable, or degraded instances. |
 | **Windows Enterprise & Licensing** | Windows guest customization, sysprep, and license tracking for Windows VM estates. |
-| **Windows via Kryton** | Optional Kryton REST catalog for Windows create + golden factory (12 dockur IDs); Zeus keeps day-2 VNC/native RDP/GuestKit. |
+| **Windows via Kryton** | Optional Kryton REST catalog for Windows create + golden factory (12 dockur IDs); Zyrion keeps day-2 VNC/native RDP/GuestKit. |
 | **Guest Intelligence** | Reads guest-agent data for OS, IPs, installed software, and in-guest state. |
 
 <a id="consoles--remote-access"></a>
@@ -92,7 +92,7 @@ _Manage DataVolumes, disks, PVCs, images, and storage migration for the whole VM
 | **Storage Explorer** | Unified view of storage classes, PVCs, volumes, and capacity across the cluster. |
 | **DataVolumes & CDI Import** | Create and import DataVolumes from URLs, registries, and uploads via the CDI upload flow. |
 | **Disk Manager & Hot-Plug** | Add, resize, and hot-plug VM disks including live PVC resize. |
-| **Image Library, Factory & Registry** | Curate boot images, build images with the Image Factory (Zeus ISO pipelines and optional **Build with Kryton**), and browse the image registry. |
+| **Image Library, Factory & Registry** | Curate boot images, build images with the Image Factory (Zyrion ISO pipelines and optional **Build with Kryton**), and browse the image registry. |
 | **Storage Migration** | Move VM volumes between storage classes and backends with supervised migration. |
 | **Volume Snapshots** | Point-in-time volume snapshots integrated with the snapshot manager. |
 | **Storage Intelligence** | Analytics on storage usage, waste, and growth trends with optimization hints. |
@@ -166,7 +166,7 @@ _Continuous posture scoring, image scanning, secrets, and a dedicated security o
 | **Secrets & External Secrets** | Manage Kubernetes secrets and External Secrets Operator integrations. |
 | **Certificate Manager** | Track, issue, and rotate TLS certificates across the cluster. |
 | **eBPF & Kernel Intelligence** | Kernel-level (eBPF) runtime signals and kernel info for deep security context. |
-| **Patch Center** `Partial` | Patch readiness checks and patch planning. Zeus OS does not execute patches yet. |
+| **Patch Center** `Partial` | Patch readiness checks and patch planning. Zyvor Zyrion does not execute patches yet. |
 
 <a id="compliance-governance--admission-control"></a>
 
@@ -177,7 +177,7 @@ _Frameworks, policy engines, admission webhooks, and RBAC visualization for prov
 | Feature | What it does |
 |---|---|
 | **Compliance & Frameworks** | Continuous compliance checks mapped to frameworks with pass/fail evidence. |
-| **OPA Gatekeeper & Zeus Policies** | Manage OPA Gatekeeper constraints and native Zeus policy definitions. |
+| **OPA Gatekeeper & Zyrion Policies** | Manage OPA Gatekeeper constraints and native Zyrion policy definitions. |
 | **Admission Control** | Configure admission webhooks and validate resources before they're admitted. |
 | **Policy Simulation & Violations** | Simulate policy impact and track live policy violations. |
 | **RBAC Visualizer** | Visual map of roles, bindings, service accounts, and effective permissions. |
@@ -279,7 +279,7 @@ _Built-in evidence-first LLM, copilots, blueprints, marketplace, and a developer
 | **Marketplace & Blueprints** | Browse and deploy application blueprints and marketplace workspaces. |
 | **Application & Service Catalog** | Curated catalog of applications, operators, and services to deploy. |
 | **Developer Center & Playground** | API docs, API playground, GraphQL, webhook tester, and debug tools. |
-| **Plugins & Custom Resources** | Extend Zeus OS with plugins and manage arbitrary Kubernetes custom resources. |
+| **Plugins & Custom Resources** | Extend Zyvor Zyrion with plugins and manage arbitrary Kubernetes custom resources. |
 
 <a id="edge-chaos-performance--platform-ops"></a>
 
@@ -294,7 +294,7 @@ _Edge fleets, chaos experiments, performance testing, database ops, and cluster 
 | **Performance Testing & Profiling** | Load, performance testing, and profiling for workloads and VMs. |
 | **Database Operations** | Manage database workloads and operators from a dedicated DB ops surface. |
 | **Operators Hub** | Discover, install, and manage Kubernetes operators. |
-| **Cluster Upgrade & Lifecycle** `Partial` | Upgrade pre-checks and version-skew rules for cluster and node upgrades. Zeus OS does not execute upgrades yet. |
+| **Cluster Upgrade & Lifecycle** `Partial` | Upgrade pre-checks and version-skew rules for cluster and node upgrades. Zyvor Zyrion does not execute upgrades yet. |
 | **Host & Hypervisor Management** | Inspect and manage physical hosts, host groups, and hypervisor state. |
 | **Reports & Analytics** | Generate exportable reports across cost, compliance, capacity, and security. |
 
@@ -314,7 +314,7 @@ _Edge fleets, chaos experiments, performance testing, database ops, and cluster 
 |---|---|
 | **Plugin registry** | Register plugins with HMAC-signed webhooks and navigation entries. |
 | **Content library** | Subscribe to signed template bundles; imports always land as unapproved drafts. |
-| **Zeus state backup and restore** | Back up and restore Zeus OS state; secrets are excluded unless you supply a passphrase. |
+| **Zyrion state backup and restore** | Back up and restore Zyvor Zyrion state; secrets are excluded unless you supply a passphrase. |
 | **Maintenance windows** | Define maintenance windows. |
 | **Zyra knowledge index** | Ask Zyra over your own repositories with retrieval and citations; off by default for remote models. |
 | **English and Spanish interface** | Light and dark appearance, a command palette, and accessibility checks in CI. The Spanish translation is machine-drafted. |

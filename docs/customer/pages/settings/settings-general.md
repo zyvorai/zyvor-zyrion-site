@@ -6,7 +6,7 @@ Server information and dashboard-wide preferences: what build you are running an
 
 ## When to use it
 
-- Confirm the Zeus OS version and server details before raising a support case
+- Confirm the Zyvor Zyrion version and server details before raising a support case
 - Toggle dashboard preferences such as health scores on inventory cards
 - Verify you are pointed at the expected cluster/server
 

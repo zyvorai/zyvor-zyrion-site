@@ -2,7 +2,7 @@
 
 ## Purpose
 
-For service providers running Zeus OS for several customers: one view of every tenant's size and health.
+For service providers running Zyvor Zyrion for several customers: one view of every tenant's size and health.
 
 ## When to use it
 

@@ -1,17 +1,17 @@
 # Windows via Kryton
 
-Zeus OS can create Windows machines by calling **Kryton’s REST API** (no Kryton UI embed).
-Day-2 (VNC, NodePort RDP, GuestKit) stays in Zeus.
+Zyvor Zyrion can create Windows machines by calling **Kryton’s REST API** (no Kryton UI embed).
+Day-2 (VNC, NodePort RDP, GuestKit) stays in Zyrion.
 
 ## When to use it
 
 - Prefer **Kryton catalog** in the Create VM wizard when Settings → Network shows Kryton **Connected**.
 - Use **Build with Kryton** on Image Factory for golden-image builds Kryton owns (dockur install → Sysprep → CDI bootstrap).
-- Keep Zeus Autounattend / ISO / Zeus Image Factory PVC paths when Kryton is not deployed.
+- Keep Zyrion Autounattend / ISO / Zyrion Image Factory PVC paths when Kryton is not deployed.
 
 ## Catalog (12 dockur IDs)
 
-Zeus built-in Windows templates match Kryton’s catalog (template id = Kryton `imageId`):
+Zyrion built-in Windows templates match Kryton’s catalog (template id = Kryton `imageId`):
 
 | Desktop | Server |
 |---------|--------|
@@ -19,19 +19,19 @@ Zeus built-in Windows templates match Kryton’s catalog (template id = Kryton `
 | `windows-10-enterprise`, `windows-10-pro`, `windows-10-ltsc` | `windows-server-2019`, `windows-server-2016` |
 | `windows-tiny11`, `windows-tiny11-core` | |
 
-Legacy Zeus-only IDs (`windows-11`, `windows-10`, `windows-server-2012-r2`, `windows-server-sql-2022`) are no longer primary marketplace templates.
+Legacy Zyrion-only IDs (`windows-11`, `windows-10`, `windows-server-2012-r2`, `windows-server-sql-2022`) are no longer primary marketplace templates.
 
 ## Operator wiring
 
 | Helm / env | Purpose |
 |------------|---------|
-| `config.krytonUrl` / `ZEUS_OS_KRYTON_URL` | Kryton base URL (lab kubevirt API often `:9088`) |
-| `config.krytonApiKey` or Secret / `ZEUS_OS_KRYTON_API_KEY` | API bearer token |
+| `config.krytonUrl` / `ZYRION_KRYTON_URL` | Kryton base URL (lab kubevirt API often `:9088`) |
+| `config.krytonApiKey` or Secret / `ZYRION_KRYTON_API_KEY` | API bearer token |
 | `config.krytonApiKeySecretName` | Prefer Secret (`api-key` key) over plaintext |
-| `config.krytonProject` / `ZEUS_OS_KRYTON_PROJECT` | Default project (`default`) |
-| `config.krytonEnabled: false` / `ZEUS_OS_KRYTON=off` | Kill-switch |
+| `config.krytonProject` / `ZYRION_KRYTON_PROJECT` | Default project (`default`) |
+| `config.krytonEnabled: false` / `ZYRION_KRYTON=off` | Kill-switch |
 
-The API key stays on the server. The browser only calls `/api/v1/kryton/*` on Zeus.
+The API key stays on the server. The browser only calls `/api/v1/kryton/*` on Zyrion.
 Do **not** drop the API key based on URL shape (in-cluster vs host IP).
 
 ### Lab harden (Kryton)
@@ -45,15 +45,15 @@ make harden-lab H=<host> U=<user>
 # kubevirt API :9088, dockur lab :7088, token ~/.kryton/lab.token
 ```
 
-Wire into Zeus (example):
+Wire into Zyrion (example):
 
 ```bash
 TOKEN=$(ssh <user>@<host> 'cat ~/.kryton/lab.token')
-kubectl -n zeus-os create secret generic zeus-os-kryton-apikey \
+kubectl -n zyrion create secret generic zyrion-kryton-apikey \
   --from-literal=api-key="$TOKEN" --dry-run=client -o yaml | kubectl apply -f -
-helm upgrade zeus-os oci://ghcr.io/zyvorai/charts/zeus-os --version 0.5.1 -n zeus-os --reuse-values \
+helm upgrade zyrion oci://ghcr.io/zyvorai/charts/zyrion --version 0.5.1 -n zyrion --reuse-values \
   --set-string config.krytonUrl=http://<host>:9088 \
-  --set-string config.krytonApiKeySecretName=zeus-os-kryton-apikey \
+  --set-string config.krytonApiKeySecretName=zyrion-kryton-apikey \
   --set-string config.krytonProject=default \
   --set config.krytonEnabled=true
 ```
@@ -61,7 +61,7 @@ helm upgrade zeus-os oci://ghcr.io/zyvorai/charts/zeus-os --version 0.5.1 -n zeu
 Verify: Settings → Network → Kryton **Connected**, or
 `GET /api/v1/kryton/status` → `configured: true`, `healthy: true`.
 
-## Zeus API surface
+## Zyrion API surface
 
 | Route | Purpose |
 |-------|---------|
@@ -76,7 +76,7 @@ Verify: Settings → Network → Kryton **Connected**, or
 
 ## Create body (kubevirt provider)
 
-`POST /kryton/machines` (Zeus or Kryton) requires a disk size. Omitting it returns
+`POST /kryton/machines` (Zyrion or Kryton) requires a disk size. Omitting it returns
 `disk.sizeGiB must be between 16 and 65536`. The Create VM wizard sends
 `disk.sizeGiB` from the catalog `defaultDiskGiB` (see `useCreateVmSubmit`).
 
@@ -121,14 +121,14 @@ Before bootstrap / create:
 
 ## Day-2 (VNC + native RDP)
 
-After create, open the VM in Zeus (VNC, native RDP NodePort, GuestKit) using Kryton’s
-`providerRef` namespace/name (`zeusVm` deep-link). Guest agent tooling remains GuestKit /
+After create, open the VM in Zyrion (VNC, native RDP NodePort, GuestKit) using Kryton’s
+`providerRef` namespace/name (`zyrionVm` deep-link). Guest agent tooling remains GuestKit /
 QEMU-GA — not Kryton.
 
 Native RDP (`POST /api/v1/vms/{ns}/{name}/rdp-access/expose`) needs all of:
 
 1. **Guest listening on 3389** (finalized golden / RDP enabled — not mid-Setup).
-2. **Masquerade port 3389** on the VM interface (`vm_spec_has_rdp_port`; Zeus Windows
+2. **Masquerade port 3389** on the VM interface (`vm_spec_has_rdp_port`; Zyrion Windows
    create merges this automatically — hand-rolled VMs must add it and restart).
 3. **Service selector** `vm.kubevirt.io/name=<vm>` (KubeVirt always labels virt-launcher
    pods this way). Empty endpoints + `No route to host` on the NodePort usually means a
@@ -140,7 +140,7 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 ## E2E catalog script
 
 ```bash
-ZEUS_OS_E2E_INSECURE=1 ./scripts/e2e-kryton-catalog.sh https://<host>:30050
+ZYRION_E2E_INSECURE=1 ./scripts/e2e-kryton-catalog.sh https://<host>:30050
 # Writes docs/kryton-e2e-ledger-<timestamp>.md (or LEDGER=…)
 ```
 

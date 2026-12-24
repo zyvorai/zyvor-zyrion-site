@@ -67,8 +67,8 @@ Every dashboard route, including screens without a deep guide, is listed in the
 
 | Page | What it covers |
 |------|----------------|
-| [Alerts](observe/alerting.md) | Zeus-native alerting console — active fired alerts, threshold rules, history, and webhook destinations — separate from PrometheusRule CRDs in Alerting V2. |
-| [APM](observe/apm.md) | Application performance dashboard for services, traces, and latency percentiles — when an APM backend is connected to Zeus OS. |
+| [Alerts](observe/alerting.md) | Zyrion-native alerting console — active fired alerts, threshold rules, history, and webhook destinations — separate from PrometheusRule CRDs in Alerting V2. |
+| [APM](observe/apm.md) | Application performance dashboard for services, traces, and latency percentiles — when an APM backend is connected to Zyvor Zyrion. |
 | [Attention](observe/attention.md) | Ranked next steps, live fleet signals (Issue Stream), and day-2 remediation activity — the triage surface that used to live as a heavy block on Home. |
 | [Capacity](observe/capacity.md) | Cluster capacity and overcommit dashboard — utilization pulse, per-node breakdown, capacity alerts, planning scenarios, and HA/DRS context. |
 | [Containers](observe/containers.md) | Pod-centric container inventory with status stats, detail sheet, and (for non-viewers) deploy / apply-YAML shortcuts alongside a deployments panel. |
@@ -76,14 +76,14 @@ Every dashboard route, including screens without a deep guide, is listed in the
 | [Events](observe/events.md) | Live Kubernetes event browser — type, reason, object, message, namespace, count, and age — for correlating cluster noise with VM or workload symptoms. |
 | [Forecasting](observe/forecasting.md) | AI-assisted resource predictions — per-VM and cluster forecasts, capacity recommendations, and seasonal pattern detection — to plan before you run out of headroom. |
 | [Resource Heatmap](observe/heatmap.md) | Cluster-wide utilization heatmap built from per-VM cells rolled up by node — CPU, memory, disk, and network pressure for capacity planning. |
-| [Host Info](observe/host.md) | Read-only view of the Zeus OS host — OS, hardware, disks, NICs, and local services — for operators checking the control-plane node itself. |
-| [Incident chat](observe/incident-chat.md) | Lightweight multi-user chat channel for incident collaboration. Marked labs in navigation; messages sync through Zeus OS, while slash commands run locally. |
+| [Host Info](observe/host.md) | Read-only view of the Zyvor Zyrion host — OS, hardware, disks, NICs, and local services — for operators checking the control-plane node itself. |
+| [Incident chat](observe/incident-chat.md) | Lightweight multi-user chat channel for incident collaboration. Marked labs in navigation; messages sync through Zyvor Zyrion, while slash commands run locally. |
 | [Incidents](observe/incidents.md) | Incident center with context and guided remediation — not just a raw alert dump. |
 | [Logs Explorer](observe/logs-explorer.md) | On-demand log search across pods in a namespace — query text, severity filter, and optional live tail — for day-2 debugging from the dashboard. |
 | [Monitoring Targets](observe/monitoring.md) | Inventory of Prometheus Operator objects in the cluster — ServiceMonitors, Prometheus instances, and PrometheusRule groups — plus high-level monitoring stats. |
-| [Network Info](observe/network-info.md) | Host network interface inventory for the Zeus OS host — physical, bridge, veth, VM TAP, Cilium, bond, VLAN, and tunnel devices — with traffic counters. |
+| [Network Info](observe/network-info.md) | Host network interface inventory for the Zyvor Zyrion host — physical, bridge, veth, VM TAP, Cilium, bond, VLAN, and tunnel devices — with traffic counters. |
 | [SLO Manager](observe/slo-manager.md) | Service level objective tracker — create availability-style objectives, watch met / burning / breached status, and refresh error-budget posture for the fleet. |
-| [System Health](observe/system-health.md) | Platform health dashboard — control-plane and Zeus-related component pulse for operators and admins. |
+| [System Health](observe/system-health.md) | Platform health dashboard — control-plane and Zyrion-related component pulse for operators and admins. |
 | [VM Monitor](observe/vm-monitor.md) | Activity Monitor for the VM fleet — live and historical CPU, memory, network, and disk — with per-VM charts and links into the VM workbench. |
 
 ## Run — lifecycle, migration and backup
@@ -98,8 +98,8 @@ Every dashboard route, including screens without a deep guide, is listed in the
 | [Operations](run/operations.md) | One console for the recurring day-2 chores: alert rules, outbound webhooks, quotas, GPU inventory, backup and power and snapshot schedules, RBAC review, quick deploy, cluster context, and labels. |
 | [Snapshots](run/snapshots.md) | Create and manage VM snapshots (on-demand and scheduled) for point-in-time recovery. |
 | [Velero](run/velero.md) | Velero-backed backup and restore operations for cluster and VM-related resources. |
-| [Windows Licensing](run/windows-licensing.md) | Read-only inventory of Windows activation state across your KubeVirt VMs, collected through the guest agent (`slmgr`). Zeus OS never hosts a KMS or redistributes licenses — it reports what your own activation infrastructure says. |
-| [Workflows](run/workflows.md) | Read-only view of the automation workflows registered with Zeus OS: what is scheduled, when each last ran, how reliable it has been, and the template gallery you can copy from. |
+| [Windows Licensing](run/windows-licensing.md) | Read-only inventory of Windows activation state across your KubeVirt VMs, collected through the guest agent (`slmgr`). Zyvor Zyrion never hosts a KMS or redistributes licenses — it reports what your own activation infrastructure says. |
+| [Workflows](run/workflows.md) | Read-only view of the automation workflows registered with Zyvor Zyrion: what is scheduled, when each last ran, how reliable it has been, and the template gallery you can copy from. |
 
 ## Security, compliance and governance
 
@@ -110,7 +110,7 @@ Every dashboard route, including screens without a deep guide, is listed in the
 | [Certificates](security/certificates.md) | Tracks the TLS certificates in your cluster and how long each one has left, so an expiry never surprises you. Renewal can be triggered from the table. |
 | [Change Approval](security/change-approval.md) | A review queue for VM changes: destructive requests wait for a human approver, non-destructive ones are auto-approved, and every decision is recorded with a comment and a timestamp. |
 | [Policies](security/cloudos-policies.md) | See the platform policies in force, turn each one on or off, and read the violations they are raising right now. |
-| [Compliance](security/compliance.md) | Scores your VMs against Zeus OS policy checks and gives you a cluster grade, per-category pass rates, and a per-VM breakdown you can export as evidence. |
+| [Compliance](security/compliance.md) | Scores your VMs against Zyvor Zyrion policy checks and gives you a cluster grade, per-category pass rates, and a per-VM breakdown you can export as evidence. |
 | [External Secrets](security/external-secrets.md) | Monitor the `ExternalSecret` and `SecretStore` resources that pull credentials from Vault, cloud secret managers, and other providers into Kubernetes — with sync, validate, and delete actions. |
 | [Image Scanning](security/image-scanning.md) | Vulnerability posture for your container and VM images: critical, high, medium, and low counts per image, when each was last scanned, and the scan policies that decide pass or fail. |
 | [OPA Gatekeeper](security/opa.md) | Read-only inventory of your OPA Gatekeeper constraints and constraint templates, with the current violation count and the offending resources behind each one. |
@@ -139,8 +139,8 @@ Every dashboard route, including screens without a deep guide, is listed in the
 |------|----------------|
 | [AI Center](more/ai-center.md) | AI-assisted SRE, migration, and security advisors grounded in cluster evidence (Forge / built-in LLM when configured). |
 | [Anomaly Detector](more/anomaly-detector.md) | Surfaces VM health, CPU, and memory outliers with risk levels and suggested next actions. The view auto-refreshes about every 10 seconds from live inventory and health scores. |
-| [API Docs](more/api-docs.md) | Browsable REST reference for Zeus OS: live OpenAPI when available, plus categorized method/path descriptions for VMs, nodes, pods, and more. |
-| [API Playground](more/api-playground.md) | In-browser HTTP client for Zeus OS REST endpoints: pick a method and path, send authenticated requests, and inspect status, headers, and body. |
+| [API Docs](more/api-docs.md) | Browsable REST reference for Zyvor Zyrion: live OpenAPI when available, plus categorized method/path descriptions for VMs, nodes, pods, and more. |
+| [API Playground](more/api-playground.md) | In-browser HTTP client for Zyvor Zyrion REST endpoints: pick a method and path, send authenticated requests, and inspect status, headers, and body. |
 | [ArgoCD](more/argocd.md) | Read-only dashboard of Argo CD Applications and Projects — sync and health status for GitOps workloads in the cluster. |
 | [Ask Zyra](more/ask-zyra.md) | Ask questions about your VMs, health, storage and incidents in plain language and get an answer grounded in your cluster. The page is the full-screen version of the Ask Zyra panel and uses the same engine. |
 | [Auto-Remediation](more/auto-remediation.md) | Day-2 playbooks and policy controls that respond to common VM failures — crash loops, node pressure migrations, and advisory rightsizing or PVC expansion — with optional closed-loop autonomy. |
@@ -150,18 +150,18 @@ Every dashboard route, including screens without a deep guide, is listed in the
 | [Cilium CNI](more/cilium.md) | Cilium status, endpoints, policies, Hubble packet flows, VM internet-egress controls, and a VM policy builder — when Cilium is installed in the cluster. |
 | [Cluster Upgrade](more/cluster-upgrade.md) | Version awareness and an upgrade checklist for Kubernetes and KubeVirt — plus VLCM rollout controls — so operators plan upgrades without skipping critical backups and drains. |
 | [Database Ops](more/database-ops.md) | Day-2 view of database instances and their backups — status, storage, endpoints, and connection details for operator copy-out. |
-| [Debug](more/debug.md) | Host-level diagnostics for the Zeus OS node: live system stats, network interfaces, disk partitions, services, and a downloadable support bundle. |
+| [Debug](more/debug.md) | Host-level diagnostics for the Zyvor Zyrion node: live system stats, network interfaces, disk partitions, services, and a downloadable support bundle. |
 | [Dependencies](more/dependencies.md) | Live graph of resource relationships — nodes, VMs, PVCs, Services, and labeled edges — so you can see what depends on what before a change. |
 | [Deployment Strategies](more/deployment-strategies.md) | Define and run progressive delivery strategies (Rolling Update, Canary, Blue/Green, Recreate) against Kubernetes workloads, with execute and rollback controls. |
 | [Disaster Recovery](more/disaster-recovery.md) | Disaster Recovery Center — visual DR plans, RPO/RTO targets, failover test scheduling, and step runbooks for day-2 resilience. |
 | [DNS](more/dns.md) | Derived DNS / FQDN helpers for pods and VMs: search inventory, copy cluster-style names, and map IPs to names operators can use. |
 | [GitOps](more/gitops.md) | Compare desired versus actual VM power state, show Flux/Argo cluster stats, and sync power-status drift back toward the intended running/stopped state. |
 | [Helm Releases](more/helm.md) | List, install, upgrade history, rollback, and uninstall Helm releases, and manage chart repositories on the cluster. |
-| [IaC](more/iac.md) | Infrastructure-as-code resource inventory with drift detection and a sync action for IaC-managed objects Zeus OS can see. |
-| [Kernel Info](more/kernel.md) | Host hardware and OS inventory: hostname, kernel, CPU, BIOS, PCI devices, and memory modules for the Zeus OS node. |
+| [IaC](more/iac.md) | Infrastructure-as-code resource inventory with drift detection and a sync action for IaC-managed objects Zyvor Zyrion can see. |
+| [Kernel Info](more/kernel.md) | Host hardware and OS inventory: hostname, kernel, CPU, BIOS, PCI devices, and memory modules for the Zyvor Zyrion node. |
 | [Kustomize](more/kustomize.md) | Browse Kustomize bases and overlays, then preview the rendered diff before you apply changes outside the dashboard. |
 | [Multi-Cluster](more/multi-cluster.md) | Multi-Cluster Command Center — list federation contexts, view the current cluster overview, and compare up to two clusters side by side. |
-| [Network Flow](more/network-flow.md) | Zeus Network Center — service map, flows, DNS health, policies, and PacketWolf-backed containment actions, with Cilium/Hubble and cluster metrics as fallbacks when PacketWolf is offline. |
+| [Network Flow](more/network-flow.md) | Zyrion Network Center — service map, flows, DNS health, policies, and PacketWolf-backed containment actions, with Cilium/Hubble and cluster metrics as fallbacks when PacketWolf is offline. |
 | [NLP Command](more/nlp-command.md) | Natural-language bar for VM power and lifecycle intents — parse plain English into a confirmed action before execution (labs tier). |
 | [Operators](more/operators.md) | OLM inventory for ClusterServiceVersions, Subscriptions, OperatorGroups, CatalogSources, and InstallPlans with aggregate health stats. |
 | [Optimization](more/optimization.md) | Resource optimization recommendations and estimated savings — review rightsizing suggestions and apply supported hotplug/shape changes when enabled. |
@@ -170,7 +170,7 @@ Every dashboard route, including screens without a deep guide, is listed in the
 | [Placement Advisor](more/placement-advisor.md) | Legacy nav entry for smart VM placement. The dashboard redirects this route to Placement, where node scoring and topology-manager recommendations live. |
 | [Placement](more/placement.md) | Heuristic node scores from live topology, plus topology-manager API recommendations, so you can pick a suitable host for VM CPU/memory and affinity needs. |
 | [Progressive Delivery](more/progressive-delivery.md) | Operate canary deployments and progressive rollouts — traffic weight, health signals, promote, and rollback — from one delivery dashboard. |
-| [Provider Portal](more/provider-portal.md) | For service providers running Zeus OS for several customers: one view of every tenant's size and health. |
+| [Provider Portal](more/provider-portal.md) | For service providers running Zyvor Zyrion for several customers: one view of every tenant's size and health. |
 | [Resource Tags](more/resource-tagging.md) | Tag coverage and compliance for cluster resources: distribution of keys, untagged inventory, required-tag checks, and bulk apply. |
 | [Mesh Detail](more/service-mesh-detail.md) | Legacy nav entry for service-mesh detail. The dashboard redirects this route to Service Mesh, the Multus NAD and VM attachment inventory. |
 | [Shortcuts](more/shortcuts.md) | Build and run small automations from a fixed list of safe actions, without writing scripts. |
@@ -187,7 +187,7 @@ Every dashboard route, including screens without a deep guide, is listed in the
 |------|----------------|
 | [Application Center](centers/applications.md) | Group VMs into business applications with workspace scoping, health pulse, and an inspector for protection and membership. |
 | [Approvals](centers/approvals.md) | Single inbox for decisions waiting on you — day-2 remediations pending approval and change requests. |
-| [Auth audit log](centers/auth-audit.md) | Login and security event table sourced from `auth-audit.jsonl` on the Zeus OS data volume (`ZEUS_OS_DATA_DIR`). |
+| [Auth audit log](centers/auth-audit.md) | Login and security event table sourced from `auth-audit.jsonl` on the Zyvor Zyrion data volume (`ZYRION_DATA_DIR`). |
 | [Backup & DR](centers/backup-dr.md) | Backup & recovery hub — backup stats plus shortcuts to Velero, restore, snapshots, DR, and backup wizards. |
 | [Console Sessions](centers/console-sessions.md) | Legacy route that redirects to ConsoleHub’s active sessions tab. Bookmarks and Settings links still resolve. |
 | [Developer Center](centers/developer-center.md) | Operator and integrator hub for REST docs, API playground, CLI examples, webhooks, and plugin SDK entry points. |
@@ -195,12 +195,12 @@ Every dashboard route, including screens without a deep guide, is listed in the
 | [Forge](centers/forge.md) | Native AI module hub — prompt handoff from AI Center, links to AI providers and GPU passthrough. Dedicated agent builder is not shipped on this page yet. |
 | [Users & access](centers/identity-center.md) | Landing hub for authentication and access governance — links to SSO, LDAP, MFA, Users & RBAC, auth audit, and API tokens. |
 | [Infrastructure browser](centers/infra-browser.md) | Browse the datacenter → cluster → host → VM hierarchy, then jump into Machine Runway for fleet operations. |
-| [Kubernetes Center](centers/kubernetes.md) | Hub for the container layer under your Zeus virtual datacenter — cluster pulse plus shortcuts to pods, services, nodes, and related day-2 tools. |
+| [Kubernetes Center](centers/kubernetes.md) | Hub for the container layer under your Zyrion virtual datacenter — cluster pulse plus shortcuts to pods, services, nodes, and related day-2 tools. |
 | [Marketplace](centers/marketplace.md) | Browse and deploy VM templates and blueprints — search, OS and category filters, favorites, AI draft assist, and a deploy wizard. |
-| [Migration Command Center](centers/migration-factory.md) | VMware exit planning — migration waves, Transiva discovery handoff, preflight blockers, and wave readiness. Zeus OS does not perform VMware import itself. |
-| [Cluster onboarding](centers/onboarding.md) | Guided preflight for a new Zeus OS cluster — platform readiness, Cilium status check, and cluster info — then links into core navigation. |
+| [Migration Command Center](centers/migration-factory.md) | VMware exit planning — migration waves, Transiva discovery handoff, preflight blockers, and wave readiness. Zyvor Zyrion does not perform VMware import itself. |
+| [Cluster onboarding](centers/onboarding.md) | Guided preflight for a new Zyvor Zyrion cluster — platform readiness, Cilium status check, and cluster info — then links into core navigation. |
 | [Patch Center](centers/patch-center.md) | Windows and Linux patch readiness across running VMs — risk signals, maintenance-window links, and compliance handoff. |
-| [Plugins](centers/plugins.md) | Preview of partner and custom Zeus OS plugin categories. Install and uninstall are not available yet. |
+| [Plugins](centers/plugins.md) | Preview of partner and custom Zyvor Zyrion plugin categories. Install and uninstall are not available yet. |
 | [Reports](centers/reports.md) | Executive and operational report catalog — shortcuts into health, protection, DR, security, network, cost, audit, and compliance exports. |
 | [Restore Wizard](centers/restore-wizard.md) | Guided Velero restore — select a completed backup, configure target namespace and PV restore, then monitor restore phase to completion. |
 | [Support](centers/support.md) | Operator support hub — download a redacted diagnostics bundle and jump to health, debug, API docs, audit, and terminal tools. |
@@ -215,17 +215,17 @@ Every dashboard route, including screens without a deep guide, is listed in the
 | Page | What it covers |
 |------|----------------|
 | [Settings — Advanced](settings/settings-advanced.md) | Shortcuts into platform, debug, and developer tooling, plus keyboard shortcuts and build information. |
-| [Settings — AI providers](settings/settings-ai-providers.md) | Register and manage the language-model providers that power Zeus OS AI features, plus routing rules, API keys, stored memory, and the prompt library. |
-| [Settings — API access](settings/settings-api-access.md) | Everything needed to automate against Zeus OS: scoped API tokens, the OpenAPI specification, rate-limit behaviour, and the FinOps change audit. |
-| [Settings — Appearance](settings/settings-appearance.md) | Control how the Zeus OS shell looks and behaves: Light or Dark theme, wallpaper, glass and motion effects, sidebar mode, and the dock. |
+| [Settings — AI providers](settings/settings-ai-providers.md) | Register and manage the language-model providers that power Zyvor Zyrion AI features, plus routing rules, API keys, stored memory, and the prompt library. |
+| [Settings — API access](settings/settings-api-access.md) | Everything needed to automate against Zyvor Zyrion: scoped API tokens, the OpenAPI specification, rate-limit behaviour, and the FinOps change audit. |
+| [Settings — Appearance](settings/settings-appearance.md) | Control how the Zyvor Zyrion shell looks and behaves: Light or Dark theme, wallpaper, glass and motion effects, sidebar mode, and the dock. |
 | [Settings — Backup & DR](settings/settings-backup-dr.md) | Configuration entry points for Velero backups and disaster recovery, linking settings to the operational backup centers. |
 | [Settings — General](settings/settings-general.md) | Server information and dashboard-wide preferences: what build you are running and how lists and cards behave for your account. |
 | [Settings — Network](settings/settings-network.md) | Entry point for network-related configuration and the PacketWolf network-intelligence integration. |
 | [Settings — Security](settings/settings-security.md) | Security-related configuration surfaced in the UI: active product edition, identity and SSO panels, browser console access policy, and a link into the security overview. |
-| [Settings](settings/settings.md) | Configure the Zeus OS experience and platform integrations: general, appearance, network, security, backup/DR, AI providers, API access, and advanced options. |
+| [Settings](settings/settings.md) | Configure the Zyvor Zyrion experience and platform integrations: general, appearance, network, security, backup/DR, AI providers, API access, and advanced options. |
 
 ---
 
 161 guides. Regenerate this index with `node scripts/customer-docs/generate-guide-index.mjs`.
 
-Capability-oriented reference (not page-oriented): [Feature Guide](../../zeus-os-customer-feature-guide.md).
+Capability-oriented reference (not page-oriented): [Feature Guide](../../zyrion-customer-feature-guide.md).

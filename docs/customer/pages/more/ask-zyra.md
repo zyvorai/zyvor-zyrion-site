@@ -21,7 +21,7 @@ Ask questions about your VMs, health, storage and incidents in plain language an
 
 1. Open `/ask-zyra` and type a question in the box at the bottom of the conversation.
 2. Read the answer and any sources listed under it.
-3. The header shows which AI engine is answering. When no model is configured, Zyra says it is using the heuristic engine only, and answers are more generic. Configure a provider under Settings → AI providers, or point Zeus at Forge.
-4. Private repository snippets stay out of remote models unless an administrator allows it (`ZEUS_OS_KNOWLEDGE_ALLOW_LLM`).
+3. The header shows which AI engine is answering. When no model is configured, Zyra says it is using the heuristic engine only, and answers are more generic. Configure a provider under Settings → AI providers, or point Zyrion at Forge.
+4. Private repository snippets stay out of remote models unless an administrator allows it (`ZYRION_KNOWLEDGE_ALLOW_LLM`).
 
 Answers are advice, not actions: Ask Zyra does not change the cluster.

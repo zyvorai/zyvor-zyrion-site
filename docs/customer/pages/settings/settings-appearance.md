@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Control how the Zeus OS shell looks and behaves: Light or Dark theme, wallpaper, glass and motion effects, sidebar mode, and the dock.
+Control how the Zyvor Zyrion shell looks and behaves: Light or Dark theme, wallpaper, glass and motion effects, sidebar mode, and the dock.
 
 ## When to use it
 

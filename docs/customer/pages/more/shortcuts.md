@@ -19,6 +19,6 @@ Build and run small automations from a fixed list of safe actions, without writi
 
 1. Open `/shortcuts` and pick a template or choose **New shortcut**.
 2. Add steps from the supported actions: snapshot, restart, start, live-migrate, cordon, evacuate and notify. Each step names its target, for example `vm:<namespace>/<name>`.
-3. Run it. Zeus does a preflight first, then runs the steps in order and **stops at the first failure**; the results panel shows each step.
+3. Run it. Zyrion does a preflight first, then runs the steps in order and **stops at the first failure**; the results panel shows each step.
 4. Stop and evacuate need a platform administrator and an explicit confirmation. Unknown action types fail loudly rather than being skipped.
 5. A **notify** step uses a channel from Alerting → Channels.

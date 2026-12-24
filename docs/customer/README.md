@@ -1,6 +1,6 @@
-# Zeus OS — Customer Documentation
+# Zyvor Zyrion — Customer Documentation
 
-**Zeus OS** is the visual day-2 control plane for **KubeVirt** virtual machines and Kubernetes infrastructure. This package is written for operators, platform admins, and FinOps users — not application developers hacking on the source tree.
+**Zyvor Zyrion** is the visual day-2 control plane for **KubeVirt** virtual machines and Kubernetes infrastructure. This package is written for operators, platform admins, and FinOps users — not application developers hacking on the source tree.
 
 | You want to… | Open |
 |--------------|------|
@@ -11,21 +11,21 @@
 | Multi-page jobs (create, migrate, contain…) | [Common workflows](workflows.md) |
 | Look up any screen by route | [Complete page index](PAGE_INDEX.md) |
 | Deploy, auth, TLS, ports | [Admin basics](admin-basics.md) |
-| Browse capabilities by theme | [Feature Guide](../zeus-os-customer-feature-guide.md) |
+| Browse capabilities by theme | [Feature Guide](../zyrion-customer-feature-guide.md) |
 | Report a problem | [sales@zyvor.dev](mailto:sales@zyvor.dev); security issues: security@zyvor.dev |
 
 ## Product at a glance
 
 ```text
   Web dashboard  →  see inventory, operate VMs, consoles, cost, security
-  TUI (zeus-os)  →  k9s-style terminal for the same cluster
+  TUI (zyrion)  →  k9s-style terminal for the same cluster
   CLI            →  script power / snapshot / guest actions
   REST + WS API  →  /api/v1 (OpenAPI in Developer Center)
 ```
 
 The terminal UI and CLI are not published as downloads yet; see the [install guide](install.md#what-you-can-download-today).
 
-Zeus OS operates what is already running on Kubernetes + KubeVirt. VMware import / conversion lives in sibling products (**Transiva**, **h2kvm**); Zeus links out to those engines from Migrations / Migration Factory.
+Zyvor Zyrion operates what is already running on Kubernetes + KubeVirt. VMware import / conversion lives in sibling products (**Transiva**, **h2kvm**); Zyrion links out to those engines from Migrations / Migration Factory.
 
 ## How this manual is organized
 
@@ -52,4 +52,4 @@ Zeus OS operates what is already running on Kubernetes + KubeVirt. VMware import
 
 ---
 
-*ZyvorAI Labs · [zyvor.dev](https://zyvor.dev) · Zeus OS*
+*ZyvorAI Labs · [zyvor.dev](https://zyvor.dev) · Zyvor Zyrion*

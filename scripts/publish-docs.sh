@@ -52,7 +52,7 @@ if [ "$PUSH" = 0 ]; then
 fi
 git -C "$WORK/pages" commit -q -m "site: rebuild from main ($SRC)"
 git -C "$WORK/pages" push -q origin HEAD:refs/heads/gh-pages
-echo "Published to gh-pages. Pages deploys in about a minute: https://zyvorai.github.io/zeus-os-site/"
+echo "Published to gh-pages. Pages deploys in about a minute: https://zyvorai.github.io/zyrion-site/"
 if [ "$FIRST" = 1 ]; then
   echo "New branch: enable it once under Settings > Pages (deploy from branch gh-pages, folder /)."
 fi

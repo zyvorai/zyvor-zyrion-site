@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Platform health dashboard — control-plane and Zeus-related component pulse for operators and admins.
+Platform health dashboard — control-plane and Zyrion-related component pulse for operators and admins.
 
 ## When to use it
 
@@ -18,11 +18,11 @@ Platform health dashboard — control-plane and Zeus-related component pulse for
 ## Operate from the console (UX)
 
 1. Open `/system-health` from the sidebar, workspace switcher, or command palette (⌘K / Ctrl+K).
-2. Read the PageHead / deck line — confirm it matches: Platform health dashboard — control-plane and Zeus-related component pulse for operators and admins.
+2. Read the PageHead / deck line — confirm it matches: Platform health dashboard — control-plane and Zyrion-related component pulse for operators and admins.
 3. Filter firing vs resolved; open an incident or alert for guided remediation.
 4. Jump to related VMs/pods/nodes from the detail panel.
 5. Silence only with an expiry when paging must pause — keep the alert visible in-ledger.
-6. **Empty / fail:** No data → check auth, namespace filter, and that required operators (KubeVirt/CDI/monitoring) are installed; purpose was: Platform health dashboard — control-plane and Zeus-related component pulse for operators and admins.
+6. **Empty / fail:** No data → check auth, namespace filter, and that required operators (KubeVirt/CDI/monitoring) are installed; purpose was: Platform health dashboard — control-plane and Zyrion-related component pulse for operators and admins.
 7. **Success:** Live inventory or job progress matches the deck line; you can navigate to a related center without re-auth.
 
 Use `https://<host>:30050/` (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.

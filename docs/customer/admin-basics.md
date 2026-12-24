@@ -1,6 +1,6 @@
 # Admin Basics (Customer Deployments)
 
-Platform-facing configuration for Zeus OS. Operators using the UI day-to-day can skip this unless asked to verify URL, TLS, or auth.
+Platform-facing configuration for Zyvor Zyrion. Operators using the UI day-to-day can skip this unless asked to verify URL, TLS, or auth.
 
 For prerequisites, upgrade and uninstall, see the [install guide](install.md).
 
@@ -8,13 +8,13 @@ For prerequisites, upgrade and uninstall, see the [install guide](install.md).
 
 | Port | Service | Typical use |
 |------|---------|-------------|
-| **5050** | `zeus-os-web` | Direct / local dashboard + API |
+| **5050** | `zyrion-web` | Direct / local dashboard + API |
 | **30050** | NodePort (common deploy) | Cluster-exposed HTTPS dashboard |
 | **8081** | Optional console-proxy | Sidecar console proxy |
 | **9191 / 9443** | PacketWolf | Network intelligence (proxied) |
 | **9090** | Prometheus | Metrics source (cluster) |
 
-Zeus itself listens on **5050** (plus optional console proxy). Give customers the **ingress or NodePort URL**, not internal ClusterIP addresses.
+Zyrion itself listens on **5050** (plus optional console proxy). Give customers the **ingress or NodePort URL**, not internal ClusterIP addresses.
 
 ## Deploy
 
@@ -24,9 +24,9 @@ Install with the Helm chart: [Install, upgrade and uninstall](install.md). Witho
 
 Resolution order on the server:
 
-1. `ZEUS_OS_NO_AUTH=1` — lab only
-2. `ZEUS_OS_API_KEY` — static bearer for API (a blank value is ignored)
-3. `ZEUS_OS_AUTH=local|ldap|saml|oidc` — interactive login
+1. `ZYRION_NO_AUTH=1` — lab only
+2. `ZYRION_API_KEY` — static bearer for API (a blank value is ignored)
+3. `ZYRION_AUTH=local|ldap|saml|oidc` — interactive login
 
 Enterprise detail: [Enterprise SSO](enterprise-sso.md).
 
@@ -53,7 +53,7 @@ Set your own password at install time (Helm):
 # add to the install command in the install guide:
 #   --set-string config.localAuth.adminPassword="a-real-password"
 # or reference an existing Secret instead of inlining the password:
-# --set config.localAuth.adminPasswordSecretRef.name=zeus-os-local-auth
+# --set config.localAuth.adminPasswordSecretRef.name=zyrion-local-auth
 ```
 
 ## TLS (required for browser VNC)
@@ -65,36 +65,36 @@ self-signed certificate; bring your own to remove the warning:
 
 | You want | Set |
 |---|---|
-| Your own certificate | `kubectl create secret tls zeus-os-tls --cert=tls.crt --key=tls.key`, then `--set tls.secretName=zeus-os-tls` |
-| Extra names in the generated certificate | `--set 'tls.hosts[0]=zeus.example.com'` |
+| Your own certificate | `kubectl create secret tls zyrion-tls --cert=tls.crt --key=tls.key`, then `--set tls.secretName=zyrion-tls` |
+| Extra names in the generated certificate | `--set 'tls.hosts[0]=zyrion.example.com'` |
 | TLS terminated at an Ingress | `--set ingress.enabled=true` (the pod stays on HTTP unless `tls.secretName` is set) |
 | Plain HTTP (only behind something that terminates TLS) | `--set tls.selfSigned=false` |
 
 Without the chart, set the certificate directly:
 
 ```bash
-export ZEUS_OS_TLS_CERT=/path/to/cert.pem
-export ZEUS_OS_TLS_KEY=/path/to/key.pem
+export ZYRION_TLS_CERT=/path/to/cert.pem
+export ZYRION_TLS_KEY=/path/to/key.pem
 ```
 
 Without a secure context, in-browser VNC will not work; serial console still can.
 
 ## Multi-tenancy
 
-Namespaces may be labeled `zeus-os.io/tenant=<id>`. List APIs filter by tenant for scoped users. Configure tenants under **Tenancy** (`/tenancy`) and Users & access.
+Namespaces may be labeled `zyrion.zyvor.dev/tenant=<id>`. List APIs filter by tenant for scoped users. Configure tenants under **Tenancy** (`/tenancy`) and Users & access.
 
 ## What to hand customers after install
 
 1. Correct HTTPS URL (and the port that is *not* GuestKit/Machina).
 2. Login instructions for your auth mode.
 3. Link to this customer package: `docs/customer/README.md`.
-4. Optional: the [Feature Guide](../zeus-os-customer-feature-guide.md).
+4. Optional: the [Feature Guide](../zyrion-customer-feature-guide.md).
 
 ## Health checks
 
 ```bash
 curl -sk -o /dev/null -w "%{http_code}\n" https://<host>:30050/health
-kubectl -n zeus-os get pods,svc   # namespace may differ per chart
+kubectl -n zyrion get pods,svc   # namespace may differ per chart
 ```
 
 ## Related

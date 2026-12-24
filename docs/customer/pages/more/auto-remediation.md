@@ -21,8 +21,8 @@ Day-2 playbooks and policy controls that respond to common VM failures — crash
 
 1. Open `/auto-remediation` from the sidebar, workspace switcher, or command palette (⌘K / Ctrl+K).
 2. Read the PageHead / deck line — confirm it matches: Day-2 playbooks and policy controls that respond to common VM failures — crash loops, node pressure migrations, and advi….
-3. Use the center’s primary CTA (create, scan, open workbench, ask Zeus when reasoning is required).
-4. Deterministic navigation and filters call the router directly — do not round-trip those through Ask Zeus.
+3. Use the center’s primary CTA (create, scan, open workbench, ask Zyrion when reasoning is required).
+4. Deterministic navigation and filters call the router directly — do not round-trip those through Ask Zyrion.
 5. Pin frequent pages to Favorites (`/favorites`).
 6. **Empty / fail:** No data → check auth, namespace filter, and that required operators (KubeVirt/CDI/monitoring) are installed; purpose was: Day-2 playbooks and policy controls that respond to common VM failures — crash loops, node pressure .
 7. **Success:** Live inventory or job progress matches the deck line; you can navigate to a related center without re-auth.

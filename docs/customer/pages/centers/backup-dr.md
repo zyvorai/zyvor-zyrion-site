@@ -34,7 +34,7 @@ Use `https://<host>:30050/` (NodePort) or your ingress URL — never publish lab
 
 The **Velero upgrade readiness** card (admin role) runs a read-only check on demand: installed Velero and plugin versions,
 in-flight backups/restores, storage location health, schedules, and an upgrade plan. Unknown version combinations are shown
-as `unknown`. Zeus never upgrades Velero; see [VELERO_UPGRADE.md](../../../k8s/VELERO_UPGRADE.md).
+as `unknown`. Zyrion never upgrades Velero; see [VELERO_UPGRADE.md](../../../k8s/VELERO_UPGRADE.md).
 
 ## Related pages
 

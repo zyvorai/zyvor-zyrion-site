@@ -1,4 +1,4 @@
-# Zeus OS documentation
+# Zyvor Zyrion documentation
 
 The visual control plane for KubeVirt virtual machines and Kubernetes infrastructure.
 

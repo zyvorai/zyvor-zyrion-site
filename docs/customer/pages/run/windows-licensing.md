@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Read-only inventory of Windows activation state across your KubeVirt VMs, collected through the guest agent (`slmgr`). Zeus OS never hosts a KMS or redistributes licenses — it reports what your own activation infrastructure says.
+Read-only inventory of Windows activation state across your KubeVirt VMs, collected through the guest agent (`slmgr`). Zyvor Zyrion never hosts a KMS or redistributes licenses — it reports what your own activation infrastructure says.
 
 ## When to use it
 

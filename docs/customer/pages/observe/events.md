@@ -24,7 +24,7 @@ One route, tabs in the URL (`?tab=`), so links and the back button work:
 | Tab | Deep link | What it is |
 |-----|-----------|------------|
 | Events | `/events` | Live event table, search, and **Analysis** (patterns and anomalies) as modes of the same tab (`?view=search`, `?view=analysis`) |
-| Timeline | `/events?tab=timeline` | Cross-engine timeline with bookmarks and export; empty until `ZEUS_OS_EVENT_STORE` is enabled or a remediation has run |
+| Timeline | `/events?tab=timeline` | Cross-engine timeline with bookmarks and export; empty until `ZYRION_EVENT_STORE` is enabled or a remediation has run |
 | Audit log | `/events?tab=audit` | Searchable operator/audit trail with CSV export |
 | Gantt | `/events?tab=gantt` | VM lifecycle Gantt built from Kubernetes events |
 | Scheduled ops | `/events?tab=scheduled` | Per-VM lifecycle actions on a cron expression |

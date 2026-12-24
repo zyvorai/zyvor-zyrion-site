@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Infrastructure-as-code resource inventory with drift detection and a sync action for IaC-managed objects Zeus OS can see.
+Infrastructure-as-code resource inventory with drift detection and a sync action for IaC-managed objects Zyvor Zyrion can see.
 
 ## When to use it
 
@@ -20,9 +20,9 @@ Infrastructure-as-code resource inventory with drift detection and a sync action
 ## Operate from the console (UX)
 
 1. Open `/iac` from the sidebar, workspace switcher, or command palette (⌘K / Ctrl+K).
-2. Read the PageHead / deck line — confirm it matches: Infrastructure-as-code resource inventory with drift detection and a sync action for IaC-managed objects Zeus OS can see.
-3. Use the center’s primary CTA (create, scan, open workbench, ask Zeus when reasoning is required).
-4. Deterministic navigation and filters call the router directly — do not round-trip those through Ask Zeus.
+2. Read the PageHead / deck line — confirm it matches: Infrastructure-as-code resource inventory with drift detection and a sync action for IaC-managed objects Zyvor Zyrion can see.
+3. Use the center’s primary CTA (create, scan, open workbench, ask Zyrion when reasoning is required).
+4. Deterministic navigation and filters call the router directly — do not round-trip those through Ask Zyrion.
 5. Pin frequent pages to Favorites (`/favorites`).
 6. **Empty / fail:** No data → check auth, namespace filter, and that required operators (KubeVirt/CDI/monitoring) are installed; purpose was: Infrastructure-as-code resource inventory with drift detection and a sync action for IaC-managed obj.
 7. **Success:** Live inventory or job progress matches the deck line; you can navigate to a related center without re-auth.

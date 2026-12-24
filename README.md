@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="social/og.png" alt="Zeus OS: Every VM. One control plane." width="100%">
+<img src="social/og.png" alt="Zyvor Zyrion: Every VM. One control plane." width="100%">
 
-# Zeus OS
+# Zyvor Zyrion
 
 ### Every VM. One control plane.
 
@@ -10,15 +10,15 @@
 
 [![Docs](https://img.shields.io/badge/Docs-in%20this%20repository-0071e3)](docs/customer/README.md)
 [![Status](https://img.shields.io/badge/status-preview-orange)](#status)
-[![KubeVirt](https://img.shields.io/badge/KubeVirt-native-2997ff)](#why-zeus-os)
+[![KubeVirt](https://img.shields.io/badge/KubeVirt-native-2997ff)](#why-zyrion)
 [![Platforms](https://img.shields.io/badge/Linux-amd64-30d158)](#install)
 [![Auth](https://img.shields.io/badge/auth-OIDC%20%C2%B7%20SAML%20%C2%B7%20LDAP%20%C2%B7%20SCIM-bf5af2)](docs/customer/enterprise-sso.md)
 [![Helm](https://img.shields.io/badge/Helm-OCI%20chart-0f1689?logo=helm&logoColor=white)](#install-options)
-[![License](https://img.shields.io/badge/license-Zeus%20OS%20EULA-orange)](#license)
+[![License](https://img.shields.io/badge/license-Zyrion%20OS%20EULA-orange)](#license)
 
 [![Documentation](https://img.shields.io/badge/Read_the_docs-1d1d1f?style=for-the-badge)](docs/customer/README.md)
 [![Install](https://img.shields.io/badge/Install-0071e3?style=for-the-badge)](docs/customer/install.md)
-[![Releases](https://img.shields.io/badge/Releases-63e6be?style=for-the-badge)](https://github.com/zyvorai/zeus-os-site/releases)
+[![Releases](https://img.shields.io/badge/Releases-63e6be?style=for-the-badge)](https://github.com/zyvorai/zyvor-zyrion-site/releases)
 
 
 </div>
@@ -36,24 +36,24 @@
 
 | Option | How |
 |---|---|
-| **Helm chart** (Kubernetes) | `oci://ghcr.io/zyvorai/charts/zeus-os` 0.5.1. [Install the dependencies](#install-the-dependencies), then follow the [Quickstart](#quickstart). |
-| **Container image** | `ghcr.io/zyvorai/zeus-os-web`, pulled by the chart. Air-gapped clusters: [air-gapped install](docs/AIR_GAPPED_INSTALL.md). |
-| **Mac app** | A native client for a running Zeus OS server; requires macOS 27 on Apple silicon. The download is not attached to a release in this repository at present: ask [sales@zyvor.dev](mailto:sales@zyvor.dev). See the [Mac app guide](docs/macos.md) and [below](#mac-app). |
+| **Helm chart** (Kubernetes) | Not published yet. `oci://ghcr.io/zyvorai/charts/zyrion` 0.5.1. [Install the dependencies](#install-the-dependencies), then follow the [Quickstart](#quickstart). |
+| **Container image** | Not published yet. `ghcr.io/zyvorai/zyrion-web`, pulled by the chart. Air-gapped clusters: [air-gapped install](docs/AIR_GAPPED_INSTALL.md). |
+| **Mac app** | A native client for a running Zyvor Zyrion server; requires macOS 27 on Apple silicon. The download is not attached to a release in this repository at present: ask [sales@zyvor.dev](mailto:sales@zyvor.dev). See the [Mac app guide](docs/macos.md) and [below](#mac-app). |
 
 **Requirements:** a Kubernetes cluster with amd64 nodes and [KubeVirt](https://kubevirt.io) (and CDI for image import), `helm` 3.8+ (3.14+ to upgrade) and `kubectl` ([install them](#install-the-dependencies); [full list, upgrade and uninstall](docs/customer/install.md)). Optional: Velero, Cilium, PacketWolf / Netra, an OIDC, SAML or LDAP provider.
 
 > **This repository distributes binaries, container images, the Helm chart and documentation, and describes the native [Mac app](#mac-app). It contains no source code.**
-> <a id="status"></a>**Status: preview.** The Helm chart (`oci://ghcr.io/zyvorai/charts/zeus-os`) and the container image (`ghcr.io/zyvorai/zeus-os-web`) are public so you can try it, but there is no signed release yet: release bundles come with `SHA256SUMS`, but there are no signatures or SBOM. Watch [Releases](https://github.com/zyvorai/zeus-os-site/releases). Where a feature is partial, the product and its docs say so.
+> <a id="status"></a>**Status: preview.** Not published yet: the Zyrion chart and image arrive with the next release, so these install commands do not work until then. Also, there is no signed release yet: release bundles come with `SHA256SUMS`, but there are no signatures or SBOM. Watch [Releases](https://github.com/zyvorai/zyvor-zyrion-site/releases). Where a feature is partial, the product and its docs say so.
 
 **Try it:** the public demo is unavailable at present. For a walkthrough or a trial write to [sales@zyvor.dev](mailto:sales@zyvor.dev).
 **Read:** the [docs](docs/customer/README.md): install, getting started, admin basics, enterprise SSO and a page-by-page guide.
-**Licence:** Zeus OS is distributed under the Zeus OS EULA. No open-source licence is granted ([details](#license)). **Price:** INR 2,20,999 per node per year including 18% GST in India; US$2,230 per node per year excl. tax outside India. **Buy / get a quote:** [zyvor.dev/buy](https://zyvor.dev/buy#zeus-os) · [sales@zyvor.dev](mailto:sales@zyvor.dev).
+**Licence:** Zyvor Zyrion is distributed under the Zyvor Zyrion EULA. No open-source licence is granted ([details](#license)). **Price:** INR 2,20,999 per node per year including 18% GST in India; US$2,230 per node per year excl. tax outside India. **Buy / get a quote:** [zyvor.dev/buy](https://zyvor.dev/buy#zyrion) · [sales@zyvor.dev](mailto:sales@zyvor.dev).
 
 <p align="center">
 <a href="#quickstart">Quickstart</a> ·
 <a href="#what-it-does">What it does</a> ·
 <a href="#see-it">Screenshots</a> ·
-<a href="#why-zeus-os">Why</a> ·
+<a href="#why-zyrion">Why</a> ·
 <a href="#four-interfaces">Interfaces</a> ·
 <a href="#mac-app">Mac app</a> ·
 <a href="#security-and-identity">Security</a> ·
@@ -79,7 +79,7 @@
 
 ## See it
 
-Real captures from a running Zeus OS lab (a small single-node cluster with two test VMs, so counts are modest). Dark theme shown; a Light theme ships too. Every page is a flowing web page: big numbers, hairline sections and real data, with nothing boxed in or cut off. Unknown values show a dash, never an invented zero.
+Real captures from a running Zyvor Zyrion lab (a small single-node cluster with two test VMs, so counts are modest). Dark theme shown; a Light theme ships too. Every page is a flowing web page: big numbers, hairline sections and real data, with nothing boxed in or cut off. Unknown values show a dash, never an invented zero.
 
 ![Machines: every VM with its real console screenshot](docs-assets/screens/machines.jpg)
 
@@ -93,7 +93,7 @@ Stop and start a machine from its own page, watch it boot in the live console, l
 
 ![Home](docs-assets/screens/home-dark.jpg)
 
-**Home.** Fleet status, an Ask Zyra brief built from signals Zeus already computed, and the headline numbers.
+**Home.** Fleet status, an Ask Zyra brief built from signals Zyrion already computed, and the headline numbers.
 
 ### More pages
 
@@ -103,9 +103,9 @@ Stop and start a machine from its own page, watch it boot in the live console, l
 | ![AI Center](docs-assets/screens/ai-center.jpg)<br>**AI Center.** Six advisors (AI SRE, Migration, Security, Cost, Capacity, Network) with evidence-first analysis. | ![Kubernetes](docs-assets/screens/kubernetes.jpg)<br>**Kubernetes.** Node readiness, pod counts and every day-2 surface for the container layer, one click away. |
 | ![Time machine](docs-assets/screens/time-machine.jpg)<br>**Time machine.** Scrub the cluster back through recorded frames, or rewind a single VM's lifecycle. | |
 
-## Why Zeus OS
+## Why Zyvor Zyrion
 
-| When this happens... | Zeus OS gives you... |
+| When this happens... | Zyvor Zyrion gives you... |
 |---|---|
 | Running KubeVirt means living in `kubectl` and YAML | A visual VM command center, plus a terminal UI and CLI for the same operations |
 | Nobody can say what a VM costs | One price model across every cost page, measured cost history, budgets and waste detection that starts as a dry run |
@@ -120,9 +120,9 @@ Unknown values are shown as unknown, never as zero, and features that are only p
 
 ## How it fits together
 
-![Zeus OS architecture](docs-assets/architecture.svg)
+![Zyvor Zyrion architecture](docs-assets/architecture.svg)
 
-Zeus OS uses KubeVirt and CDI custom resources and subresources first, rather than shelling out to `virtctl`. Optional integrations (Velero backups, Cilium networking, PacketWolf and Netra network views, identity providers) are switched on when you configure them.
+Zyvor Zyrion uses KubeVirt and CDI custom resources and subresources first, rather than shelling out to `virtctl`. Optional integrations (Velero backups, Cilium networking, PacketWolf and Netra network views, identity providers) are switched on when you configure them.
 
 ## Quickstart
 
@@ -134,7 +134,7 @@ Zeus OS uses KubeVirt and CDI custom resources and subresources first, rather th
 
 ### Install the dependencies
 
-Zeus OS needs a cluster that already runs KubeVirt (it does not install it), plus a few client tools on the machine you install from. Skip whatever you already have. The versions are the ones to use with this guide; permissions and the other prerequisites are listed in [Install, upgrade and uninstall](docs/customer/install.md#prerequisites).
+Zyvor Zyrion needs a cluster that already runs KubeVirt (it does not install it), plus a few client tools on the machine you install from. Skip whatever you already have. The versions are the ones to use with this guide; permissions and the other prerequisites are listed in [Install, upgrade and uninstall](docs/customer/install.md#prerequisites).
 
 #### Cluster dependencies
 
@@ -233,34 +233,34 @@ brew install kubectl helm
 brew install virtctl   # optional
 ```
 
-### Install Zeus OS
+### Install Zyvor Zyrion
 
 > Preview: the chart and image below are public, but there is no signed release yet (no checksums, signatures or SBOM).
 
 ```bash
-# Kubernetes (Helm, OCI). The chart pulls ghcr.io/zyvorai/zeus-os-web and wires up cluster access.
-ZEUS_ADMIN_PASSWORD="$(openssl rand -hex 16)"
-helm install zeus-os oci://ghcr.io/zyvorai/charts/zeus-os --version 0.5.1 \
-  --namespace zeus-os --create-namespace \
+# Kubernetes (Helm, OCI). The chart pulls ghcr.io/zyvorai/zyrion-web and wires up cluster access.
+ZYRION_ADMIN_PASSWORD="$(openssl rand -hex 16)"
+helm install zyrion oci://ghcr.io/zyvorai/charts/zyrion --version 0.5.1 \
+  --namespace zyrion --create-namespace \
   --set config.dataVolumeType=pvc \
-  --set-string config.localAuth.adminPassword="$ZEUS_ADMIN_PASSWORD"
-echo "admin password: $ZEUS_ADMIN_PASSWORD"   # store it in your password manager
-kubectl -n zeus-os rollout status deployment/zeus-os
+  --set-string config.localAuth.adminPassword="$ZYRION_ADMIN_PASSWORD"
+echo "admin password: $ZYRION_ADMIN_PASSWORD"   # store it in your password manager
+kubectl -n zyrion rollout status deployment/zyrion
 ```
 
 Keep `config.dataVolumeType=pvc`: with the chart's default (`hostPath`) the server does not start on a fresh node. The chart refuses to install without an admin password: set one as above, or point `config.localAuth.adminPasswordSecretRef` at a Secret.
 
-**First sign-in:** open the dashboard as shown below and sign in as `admin` with the password you generated. If you lost it, `helm -n zeus-os get values zeus-os` shows the value you passed; 0.3.0 sets the `admin` password back to that value every time it starts.
+**First sign-in:** open the dashboard as shown below and sign in as `admin` with the password you generated. If you lost it, `helm -n zyrion get values zyrion` shows the value you passed; 0.3.0 sets the `admin` password back to that value every time it starts.
 
 **Upgrade:** use `--reset-then-reuse-values` (Helm 3.14+), not `--reuse-values`: see [Upgrade](docs/customer/install.md#upgrade).
 
 The dashboard serves **HTTPS** out of the box. The chart generates a self-signed certificate (valid ten years, reused on upgrade), so browsers warn until you bring your own:
 
 ```bash
-kubectl -n zeus-os port-forward svc/zeus-os 5050   # then open https://localhost:5050 and sign in as admin
+kubectl -n zyrion port-forward svc/zyrion 5050   # then open https://localhost:5050 and sign in as admin
 --set service.type=NodePort                     # or reach it from outside the cluster
 --set tls.secretName=my-cert                    # your own certificate (a Secret with tls.crt / tls.key)
---set 'tls.hosts[0]=zeus.example.com'           # extra names in the generated certificate
+--set 'tls.hosts[0]=zyrion.example.com'           # extra names in the generated certificate
 --set ingress.enabled=true                      # TLS terminates at your ingress; the pod stays on HTTP
 --set tls.selfSigned=false                      # plain HTTP, only behind something that terminates TLS
 ```
@@ -287,21 +287,21 @@ Releases are planned to ship with checksums, signatures and an SBOM. None are pu
 ## Four interfaces
 
 ```bash
-zeus-os                     # terminal UI, k9s-style, 48+ views
-zeus-os-web                 # web dashboard and API on :5050
-zeus-os-cli vm list         # headless CLI (see docs/cli.md); destructive commands need --yes
-curl -H "Authorization: Bearer $TOKEN" https://zeus.example.com/api/v1/vms
+zyrion                     # terminal UI, k9s-style, 48+ views
+zyrion-web                 # web dashboard and API on :5050
+zyrion-cli vm list         # headless CLI (see docs/cli.md); destructive commands need --yes
+curl -H "Authorization: Bearer $TOKEN" https://zyrion.example.com/api/v1/vms
 ```
 
-The published image contains the web dashboard and API (`zeus-os-web`) only. The terminal UI (`zeus-os`) and the CLI (`zeus-os-cli`) are not published as downloads yet; ask [sales@zyvor.dev](mailto:sales@zyvor.dev).
+The published image contains the web dashboard and API (`zyrion-web`) only. The terminal UI (`zyrion`) and the CLI (`zyrion-cli`) are not published as downloads yet; ask [sales@zyvor.dev](mailto:sales@zyvor.dev).
 
 See the [CLI reference](docs/cli.md) and the [API notes](docs/api/README.md). An OpenAPI spec, Python and Go SDKs, a Terraform provider and an Ansible collection are not published in this repository; ask sales for them.
 
 ## Mac app
 
-A native macOS client for a running Zeus OS server, built with SwiftUI. It talks to the same REST API as the web dashboard, so it shows what the other interfaces show. **Early preview.** It requires macOS 27 (Apple silicon). No download is attached to a release in this repository at present.
+A native macOS client for a running Zyvor Zyrion server, built with SwiftUI. It talks to the same REST API as the web dashboard, so it shows what the other interfaces show. **Early preview.** It requires macOS 27 (Apple silicon). No download is attached to a release in this repository at present.
 
-**Licence key (30-day trial).** This applies to builds newer than 1.0.0; the 1.0.0 build has no licence screen. The Mac app checks a signed licence key (it starts with `ZYV1.`) on your Mac against a public key built into the app; nothing is sent to Zyvor. A 30-day trial key is free from [sales@zyvor.dev](mailto:sales@zyvor.dev); the trial applies to the paid production licence and support. Enforcement is soft: nothing is disabled when a trial or licence ends, the app only shows its licence status (no key, trial with days left, licensed, expired) at the bottom of the window and under **Zeus > Licence…**.
+**Licence key (30-day trial).** This applies to builds newer than 1.0.0; the 1.0.0 build has no licence screen. The Mac app checks a signed licence key (it starts with `ZYV1.`) on your Mac against a public key built into the app; nothing is sent to Zyvor. A 30-day trial key is free from [sales@zyvor.dev](mailto:sales@zyvor.dev); the trial applies to the paid production licence and support. Enforcement is soft: nothing is disabled when a trial or licence ends, the app only shows its licence status (no key, trial with days left, licensed, expired) at the bottom of the window and under **Zyrion > Licence…**.
 
 **What it does today**
 
@@ -387,7 +387,7 @@ _Create, run, migrate, and manage KubeVirt virtual machines at fleet scale witho
 | **VM Clone & Compare** | Clone VMs from running state or snapshots and diff two VMs' configuration side by side. |
 | **VM Health & Repair** | Per-VM health scoring plus guided repair actions for stuck, unschedulable, or degraded instances. |
 | **Windows Enterprise & Licensing** | Windows guest customization, sysprep, and license tracking for Windows VM estates. |
-| **Windows via Kryton** | Optional Kryton REST catalog for Windows create + golden factory (12 dockur IDs); Zeus keeps day-2 VNC/native RDP/GuestKit. |
+| **Windows via Kryton** | Optional Kryton REST catalog for Windows create + golden factory (12 dockur IDs); Zyrion keeps day-2 VNC/native RDP/GuestKit. |
 | **Guest Intelligence** | Reads guest-agent data for OS, IPs, installed software, and in-guest state. |
 
 </details>
@@ -441,7 +441,7 @@ _Manage DataVolumes, disks, PVCs, images, and storage migration for the whole VM
 | **Storage Explorer** | Unified view of storage classes, PVCs, volumes, and capacity across the cluster. |
 | **DataVolumes & CDI Import** | Create and import DataVolumes from URLs, registries, and uploads via the CDI upload flow. |
 | **Disk Manager & Hot-Plug** | Add, resize, and hot-plug VM disks including live PVC resize. |
-| **Image Library, Factory & Registry** | Curate boot images, build images with the Image Factory (Zeus ISO pipelines and optional **Build with Kryton**), and browse the image registry. |
+| **Image Library, Factory & Registry** | Curate boot images, build images with the Image Factory (Zyrion ISO pipelines and optional **Build with Kryton**), and browse the image registry. |
 | **Storage Migration** | Move VM volumes between storage classes and backends with supervised migration. |
 | **Volume Snapshots** | Point-in-time volume snapshots integrated with the snapshot manager. |
 | **Storage Intelligence** | Analytics on storage usage, waste, and growth trends with optimization hints. |
@@ -519,7 +519,7 @@ _Continuous posture scoring, image scanning, secrets, and a dedicated security o
 | **Secrets & External Secrets** | Manage Kubernetes secrets and External Secrets Operator integrations. |
 | **Certificate Manager** | Track, issue, and rotate TLS certificates across the cluster. |
 | **eBPF & Kernel Intelligence** | Kernel-level (eBPF) runtime signals and kernel info for deep security context. |
-| **Patch Center** `Partial` | Patch readiness checks and patch planning. Zeus OS does not execute patches yet. |
+| **Patch Center** `Partial` | Patch readiness checks and patch planning. Zyvor Zyrion does not execute patches yet. |
 
 </details>
 
@@ -531,7 +531,7 @@ _Frameworks, policy engines, admission webhooks, and RBAC visualization for prov
 | Feature | What it does |
 |---|---|
 | **Compliance & Frameworks** | Continuous compliance checks mapped to frameworks with pass/fail evidence. |
-| **OPA Gatekeeper & Zeus Policies** | Manage OPA Gatekeeper constraints and native Zeus policy definitions. |
+| **OPA Gatekeeper & Zyrion Policies** | Manage OPA Gatekeeper constraints and native Zyrion policy definitions. |
 | **Admission Control** | Configure admission webhooks and validate resources before they're admitted. |
 | **Policy Simulation & Violations** | Simulate policy impact and track live policy violations. |
 | **RBAC Visualizer** | Visual map of roles, bindings, service accounts, and effective permissions. |
@@ -639,7 +639,7 @@ _Built-in evidence-first LLM, copilots, blueprints, marketplace, and a developer
 | **Marketplace & Blueprints** | Browse and deploy application blueprints and marketplace workspaces. |
 | **Application & Service Catalog** | Curated catalog of applications, operators, and services to deploy. |
 | **Developer Center & Playground** | API docs, API playground, GraphQL, webhook tester, and debug tools. |
-| **Plugins & Custom Resources** | Extend Zeus OS with plugins and manage arbitrary Kubernetes custom resources. |
+| **Plugins & Custom Resources** | Extend Zyvor Zyrion with plugins and manage arbitrary Kubernetes custom resources. |
 
 </details>
 
@@ -655,7 +655,7 @@ _Edge fleets, chaos experiments, performance testing, database ops, and cluster 
 | **Performance Testing & Profiling** | Load, performance testing, and profiling for workloads and VMs. |
 | **Database Operations** | Manage database workloads and operators from a dedicated DB ops surface. |
 | **Operators Hub** | Discover, install, and manage Kubernetes operators. |
-| **Cluster Upgrade & Lifecycle** `Partial` | Upgrade pre-checks and version-skew rules for cluster and node upgrades. Zeus OS does not execute upgrades yet. |
+| **Cluster Upgrade & Lifecycle** `Partial` | Upgrade pre-checks and version-skew rules for cluster and node upgrades. Zyvor Zyrion does not execute upgrades yet. |
 | **Host & Hypervisor Management** | Inspect and manage physical hosts, host groups, and hypervisor state. |
 | **Reports & Analytics** | Generate exportable reports across cost, compliance, capacity, and security. |
 
@@ -675,7 +675,7 @@ _Edge fleets, chaos experiments, performance testing, database ops, and cluster 
 |---|---|
 | **Plugin registry** | Register plugins with HMAC-signed webhooks and navigation entries. |
 | **Content library** | Subscribe to signed template bundles; imports always land as unapproved drafts. |
-| **Zeus state backup and restore** | Back up and restore Zeus OS state; secrets are excluded unless you supply a passphrase. |
+| **Zyrion state backup and restore** | Back up and restore Zyvor Zyrion state; secrets are excluded unless you supply a passphrase. |
 | **Maintenance windows** | Define maintenance windows. |
 | **Zyra knowledge index** | Ask Zyra over your own repositories with retrieval and citations; off by default for remote models. |
 | **English and Spanish interface** | Light and dark appearance, a command palette, and accessibility checks in CI. The Spanish translation is machine-drafted. |
@@ -692,7 +692,7 @@ _Edge fleets, chaos experiments, performance testing, database ops, and cluster 
 
 | Product | Role |
 |---|---|
-| **Zeus OS** | Cloud and KubeVirt control plane (this repo) |
+| **Zyvor Zyrion** | Cloud and KubeVirt control plane (this repo) |
 | [**hypercluster**](https://github.com/zyvorai/hypercluster) | Kubernetes cluster lifecycle for bare metal and private cloud |
 | [**machina**](https://github.com/zyvorai/zyvor-machina) | Private cloud on KVM |
 | [**netra**](https://github.com/zyvorai/zyvor-netra) | eBPF network observability and emergency control |
@@ -703,9 +703,9 @@ More at [zyvor.dev](https://zyvor.dev).
 
 ## License
 
-Zeus OS is distributed under the Zeus OS EULA. The licence text will be added before the first release. It covers the Mac app too. No open-source licence is granted to any part of it.
+Zyvor Zyrion is distributed under the Zyvor Zyrion EULA. The licence text will be added before the first release. It covers the Mac app too. No open-source licence is granted to any part of it.
 
-Price: INR 2,20,999 per node per year including 18% GST in India; US$2,230 per node per year excl. tax outside India. A free 30-day trial key and 30-day proof of concept are available: write to sales@zyvor.dev. Buy / get a quote: https://zyvor.dev/buy#zeus-os.
+Price: INR 2,20,999 per node per year including 18% GST in India; US$2,230 per node per year excl. tax outside India. A free 30-day trial key and 30-day proof of concept are available: write to sales@zyvor.dev. Buy / get a quote: https://zyvor.dev/buy#zyrion.
 
 Prices: INR incl. 18% GST in India; US dollars excl. tax elsewhere (VAT, GST or sales tax added where applicable). Pay online by UPI, card or netbanking; international cards work (charged in rupees). Orders of USD 5,000 or more and quotes are invoiced in USD through Skydo. Custom pricing: contact sales@zyvor.dev.
 

@@ -8,10 +8,10 @@ When **Kryton** is Connected (Settings → Network), the same page also offers *
 
 ## When to use it
 
-- Build a Windows or Ubuntu golden template from an ISO URL (Zeus pipeline)
+- Build a Windows or Ubuntu golden template from an ISO URL (Zyrion pipeline)
 - Prefer **Build with Kryton** for Windows dockur catalog images when Kryton is healthy
-- Track pipeline / golden progress; **Advance** Zeus pipelines when the next stage is ready
-- Bake the GuestKit agent into Zeus-pipeline images before publish
+- Track pipeline / golden progress; **Advance** Zyrion pipelines when the next stage is ready
+- Bake the GuestKit agent into Zyrion-pipeline images before publish
 
 ## How to get there
 
@@ -23,7 +23,7 @@ When **Kryton** is Connected (Settings → Network), the same page also offers *
 
 1. Open `/image-factory` from the sidebar, workspace switcher, or command palette (⌘K / Ctrl+K).
 2. If Kryton is Connected: pick a Kryton catalog image → **Build with Kryton**; poll golden status on the page (or via `/api/v1/kryton/golden`).
-3. For Zeus ISO pipelines: create/advance pipelines as before (VirtIO → publish).
+3. For Zyrion ISO pipelines: create/advance pipelines as before (VirtIO → publish).
 4. Mutations go through confirm sheets — wait for status refresh.
 5. **Empty / fail:** No data → check auth, namespace filter, KubeVirt/CDI; for Kryton builds also check Settings → Network → Kryton and `GET /api/v1/kryton/status`.
 6. **Success:** Live inventory or job progress matches the deck; related centers open without re-auth.

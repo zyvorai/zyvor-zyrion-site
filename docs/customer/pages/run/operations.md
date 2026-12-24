@@ -7,7 +7,7 @@ One console for the recurring day-2 chores: alert rules, outbound webhooks, quot
 ## When to use it
 
 - Add an alert rule or check what is currently firing
-- Wire a webhook so another system hears about Zeus OS events
+- Wire a webhook so another system hears about Zyvor Zyrion events
 - See which namespaces are close to their resource quota
 - Create or remove a power schedule so dev VMs stop overnight
 - Confirm what the current identity is allowed to do before a change window

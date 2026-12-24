@@ -21,8 +21,8 @@ Pipeline inventory and run history with on-demand trigger controls for cluster-i
 
 1. Open `/cicd` from the sidebar, workspace switcher, or command palette (⌘K / Ctrl+K).
 2. Read the PageHead / deck line — confirm it matches: Pipeline inventory and run history with on-demand trigger controls for cluster-integrated CI/CD definitions.
-3. Use the center’s primary CTA (create, scan, open workbench, ask Zeus when reasoning is required).
-4. Deterministic navigation and filters call the router directly — do not round-trip those through Ask Zeus.
+3. Use the center’s primary CTA (create, scan, open workbench, ask Zyrion when reasoning is required).
+4. Deterministic navigation and filters call the router directly — do not round-trip those through Ask Zyrion.
 5. Pin frequent pages to Favorites (`/favorites`).
 6. **Empty / fail:** No data → check auth, namespace filter, and that required operators (KubeVirt/CDI/monitoring) are installed; purpose was: Pipeline inventory and run history with on-demand trigger controls for cluster-integrated CI/CD defi.
 7. **Success:** Live inventory or job progress matches the deck line; you can navigate to a related center without re-auth.

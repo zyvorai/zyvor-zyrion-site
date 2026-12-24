@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 480" role="img" aria-label="Zeus OS architecture: interfaces, one shared engine, KubeVirt and Kubernetes">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 480" role="img" aria-label="Zyvor Zyrion architecture: interfaces, one shared engine, KubeVirt and Kubernetes">
 <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0f1a"/><stop offset="1" stop-color="#0a1424"/></linearGradient>
 <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2997ff"/></marker></defs>
 <rect width="1280" height="480" rx="24" fill="url(#g)"/>
@@ -10,7 +10,7 @@
 <rect x="960" y="50" width="260" height="64" rx="14" fill="#12182a" stroke="#2997ff" stroke-opacity=".5"/><text x="1090" y="88">REST and WebSocket API</text></g>
 <g stroke="#2997ff" stroke-width="2" marker-end="url(#a)" fill="none"><path d="M190 114V190"/><path d="M480 114V190"/><path d="M800 114V190"/><path d="M1090 114V190"/></g>
 <rect x="60" y="190" width="1160" height="120" rx="18" fill="#101a33" stroke="#64d2ff" stroke-opacity=".6"/>
-<text x="640" y="228" font-size="22" font-weight="700" fill="#64d2ff">Zeus OS engine (Rust)</text>
+<text x="640" y="228" font-size="22" font-weight="700" fill="#64d2ff">Zyvor Zyrion engine (Rust)</text>
 <g font-size="15" fill="#c7cbd6"><text x="640" y="262">VM lifecycle · migration · DRS · FinOps · security · identity and tenancy · day-2 engines</text><text x="640" y="288">Auth on by default · role-based access and tenant scoping · audit trail</text></g>
 <g stroke="#2997ff" stroke-width="2" marker-end="url(#a)" fill="none"><path d="M300 310V370"/><path d="M640 310V370"/><path d="M980 310V370"/></g>
 <g font-size="16" font-weight="600">

@@ -7,7 +7,7 @@ Cluster-wide Kubernetes Service inventory for VM SSH/RDP exposes and other workl
 ## When to use it
 
 - Find the NodePort or LoadBalancer address for a VM
-- Filter Zeus-managed SSH/RDP/pod Services
+- Filter Zyrion-managed SSH/RDP/pod Services
 - Copy a primary address without leaving the dashboard
 - Confirm ClusterIP and port mappings before opening a firewall
 

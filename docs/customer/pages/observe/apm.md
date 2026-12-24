@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Application performance dashboard for services, traces, and latency percentiles — when an APM backend is connected to Zeus OS.
+Application performance dashboard for services, traces, and latency percentiles — when an APM backend is connected to Zyvor Zyrion.
 
 ## When to use it
 

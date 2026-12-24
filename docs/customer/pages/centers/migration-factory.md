@@ -2,7 +2,7 @@
 
 ## Purpose
 
-VMware exit planning — migration waves, Transiva discovery handoff, preflight blockers, and wave readiness. Zeus OS does not perform VMware import itself.
+VMware exit planning — migration waves, Transiva discovery handoff, preflight blockers, and wave readiness. Zyvor Zyrion does not perform VMware import itself.
 
 ## When to use it
 
@@ -20,7 +20,7 @@ VMware exit planning — migration waves, Transiva discovery handoff, preflight 
 ## Operate from the console (UX)
 
 1. Open `/migration-factory` from the sidebar, workspace switcher, or command palette (⌘K / Ctrl+K).
-2. Read the PageHead / deck line — confirm it matches: VMware exit planning — migration waves, Transiva discovery handoff, preflight blockers, and wave readiness. Zeus OS does….
+2. Read the PageHead / deck line — confirm it matches: VMware exit planning — migration waves, Transiva discovery handoff, preflight blockers, and wave readiness. Zyvor Zyrion does….
 3. Prefer dry-run / plan when the UI offers it before mutating production.
 4. Start the wizard or job; watch progress and history panels.
 5. Confirm completion on the target inventory (VMs, snapshots, backup store).

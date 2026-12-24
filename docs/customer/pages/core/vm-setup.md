@@ -10,7 +10,7 @@ Guided creation of a new KubeVirt VM from instance types, preferences, templates
 - Standardize on catalog shapes (instance types)
 - Clone-like create from a template or blueprint
 - Create **Windows** via Kryton catalog when Settings → Network shows Kryton Connected
-  (otherwise Autounattend / ISO / Zeus golden PVC)
+  (otherwise Autounattend / ISO / Zyrion golden PVC)
 
 ## How to get there
 
@@ -21,7 +21,7 @@ Guided creation of a new KubeVirt VM from instance types, preferences, templates
 
 1. Open `/vm-setup` from the sidebar, workspace switcher, or command palette (⌘K / Ctrl+K).
 2. Pick Linux or Windows. For Windows with Kryton Connected: choose a Kryton catalog image
-   (e.g. `windows-11-enterprise`) — Zeus posts to `/api/v1/kryton/machines`.
+   (e.g. `windows-11-enterprise`) — Zyrion posts to `/api/v1/kryton/machines`.
 3. Review disks, network, and namespace; deploy.
 4. Confirm success via toast + refreshed inventory; Kryton VMs open at `/vms/{ns}/{name}` from `providerRef`.
 5. **Empty / fail:** Check auth, namespace, KubeVirt/CDI; for Kryton also `GET /api/v1/kryton/status`.

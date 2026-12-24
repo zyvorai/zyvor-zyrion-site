@@ -1,43 +1,43 @@
 # SCIM 2.0 provisioning
 
-Zeus OS exposes a SCIM 2.0 (RFC 7643 / RFC 7644) server so an identity provider can create, update, deactivate
+Zyvor Zyrion exposes a SCIM 2.0 (RFC 7643 / RFC 7644) server so an identity provider can create, update, deactivate
 and delete users and groups. It is mounted at **`/scim/v2`** (not under `/api/v1`) and is **disabled by
 default**: every path answers `404` until it is configured.
 
 Implementation: `web/src/scim.rs` (protocol and semantics), `web/src/routes/scim.rs` (HTTP layer and bearer
-middleware), storage in the local auth user store (`ZEUS_OS_LOCAL_USERS_FILE`) plus `scim-groups.json` in
-`ZEUS_OS_DATA_DIR`.
+middleware), storage in the local auth user store (`ZYRION_LOCAL_USERS_FILE`) plus `scim-groups.json` in
+`ZYRION_DATA_DIR`.
 
 ## Enabling
 
 | Variable | Purpose |
 |----------|---------|
-| `ZEUS_OS_SCIM_TOKEN` | Static provisioning bearer token. **Minimum 32 characters**; a shorter value is rejected (SCIM stays disabled and an error is logged). Generate one with `openssl rand -hex 32`. |
-| `ZEUS_OS_SCIM_API_TOKEN_AUTH` | `1`/`true`: also accept a Zeus API token (`v9s_...`) that belongs to an **admin** and carries the **`admin`** scope. Off by default. |
-| `ZEUS_OS_SCIM` | `off` disables SCIM even if a token is configured (kill-switch). |
-| `ZEUS_OS_SCIM_GROUP_ADMIN` | Comma-separated group `displayName`s that grant the platform-wide `admin` role. **Empty by default**: no group grants admin unless you list it here. |
-| `ZEUS_OS_SCIM_GROUP_EDITOR` | Group names granting `editor` (default `zeus-os-editors`). |
-| `ZEUS_OS_SCIM_GROUP_VIEWER` | Group names granting `viewer` (default `zeus-os-viewers`). |
-| `ZEUS_OS_SCIM_TENANT_GROUP_PREFIX` | Prefix of tenant groups (default `zeus-os-tenant-`). |
+| `ZYRION_SCIM_TOKEN` | Static provisioning bearer token. **Minimum 32 characters**; a shorter value is rejected (SCIM stays disabled and an error is logged). Generate one with `openssl rand -hex 32`. |
+| `ZYRION_SCIM_API_TOKEN_AUTH` | `1`/`true`: also accept a Zyrion API token (`v9s_...`) that belongs to an **admin** and carries the **`admin`** scope. Off by default. |
+| `ZYRION_SCIM` | `off` disables SCIM even if a token is configured (kill-switch). |
+| `ZYRION_SCIM_GROUP_ADMIN` | Comma-separated group `displayName`s that grant the platform-wide `admin` role. **Empty by default**: no group grants admin unless you list it here. |
+| `ZYRION_SCIM_GROUP_EDITOR` | Group names granting `editor` (default `zyrion-editors`). |
+| `ZYRION_SCIM_GROUP_VIEWER` | Group names granting `viewer` (default `zyrion-viewers`). |
+| `ZYRION_SCIM_TENANT_GROUP_PREFIX` | Prefix of tenant groups (default `zyrion-tenant-`). |
 
-The SCIM base URL is `https://<zeus-host>/scim/v2`.
+The SCIM base URL is `https://<zyrion-host>/scim/v2`.
 
 ### Authentication
 
 Every request needs `Authorization: Bearer <token>`. SCIM has its **own** middleware and never accepts a
-normal Zeus user session (Authorization header, cookie, query string or WebSocket sub-protocol): a valid admin
+normal Zyrion user session (Authorization header, cookie, query string or WebSocket sub-protocol): a valid admin
 session gets `401`. The static token is compared in constant time (SHA-256 digests). Responses:
 `404` = SCIM not enabled, `401` = missing/wrong token, `403` = an API token that is not an admin token with the
 `admin` scope.
 
 The token is a powerful credential: whoever holds it can create users and place them in groups. Treat it like an
 admin password, rotate it by changing the environment variable and restarting, and prefer a network policy
-that only allows your IdP to reach `/scim/v2`. If you list a group in `ZEUS_OS_SCIM_GROUP_ADMIN`, the token
+that only allows your IdP to reach `/scim/v2`. If you list a group in `ZYRION_SCIM_GROUP_ADMIN`, the token
 holder can create platform admins by adding a user to that group; only do so deliberately.
 
 ## What is (and is not) provisioned
 
-* SCIM manages **local accounts** in the Zeus user store. Only accounts **created through SCIM** are visible
+* SCIM manages **local accounts** in the Zyrion user store. Only accounts **created through SCIM** are visible
   to or modifiable by SCIM. The built-in break-glass `admin` and any user created manually (Settings or
   `/api/v1/auth/users`) are unreachable: they are not listed, `GET/PUT/PATCH/DELETE /Users/{id}` returns
   `404` for them, they cannot be group members, and their user names are reserved. Creating a SCIM user whose
@@ -50,7 +50,7 @@ holder can create platform admins by adding a user to that group; only do so del
   your SSO.
 * **JIT users are out of scope.** Users that OIDC/SAML/LDAP create on first login are not SCIM users and are not
   affected. Note that, in this release, SSO session creation does not consult the SCIM `active` flag: SCIM
-  deactivation revokes the user's existing Zeus sessions, OIDC sessions and API tokens (by user name) and blocks
+  deactivation revokes the user's existing Zyrion sessions, OIDC sessions and API tokens (by user name) and blocks
   local login, but an IdP-side deactivation is what stops new SSO logins. A helper
   (`local_auth::is_scim_deactivated`) exists for wiring a deny check into the SSO login paths.
 * A newly provisioned user is a **`viewer`** until a mapped group says otherwise.
@@ -67,7 +67,7 @@ attributes (for example `phoneNumbers`, `title`, `roles`) and the enterprise ext
 `active: false` (via PUT or PATCH):
 
 1. marks the user inactive (local login refused),
-2. revokes all their Zeus sessions and OIDC sessions,
+2. revokes all their Zyrion sessions and OIDC sessions,
 3. revokes their API tokens.
 
 `DELETE` removes the user, removes them from all groups and revokes the same credentials. A `PUT` that omits
@@ -76,15 +76,15 @@ revokes the credentials issued under the old name.
 
 ### Groups and role / tenant mapping
 
-Groups are stored by Zeus; membership is by SCIM user id. A group's `displayName` (case-insensitive, exact
+Groups are stored by Zyrion; membership is by SCIM user id. A group's `displayName` (case-insensitive, exact
 match) decides what it grants:
 
 | `displayName` | Effect |
 |---------------|--------|
-| listed in `ZEUS_OS_SCIM_GROUP_ADMIN` | member gets the `admin` role. As for local admins this is **platform-wide** (no tenant list). Nothing is listed by default. |
-| listed in `ZEUS_OS_SCIM_GROUP_EDITOR` (default `zeus-os-editors`) | `editor` |
-| listed in `ZEUS_OS_SCIM_GROUP_VIEWER` (default `zeus-os-viewers`) | `viewer` |
-| `<prefix><tenant-id>` (default `zeus-os-tenant-acme`) | member belongs to tenant `acme` (namespace label `zeus-os.io/tenant`). `<tenant-id>` must be 1-63 characters of `A-Z a-z 0-9 - _ .` |
+| listed in `ZYRION_SCIM_GROUP_ADMIN` | member gets the `admin` role. As for local admins this is **platform-wide** (no tenant list). Nothing is listed by default. |
+| listed in `ZYRION_SCIM_GROUP_EDITOR` (default `zyrion-editors`) | `editor` |
+| listed in `ZYRION_SCIM_GROUP_VIEWER` (default `zyrion-viewers`) | `viewer` |
+| `<prefix><tenant-id>` (default `zyrion-tenant-acme`) | member belongs to tenant `acme` (namespace label `zyrion.zyvor.dev/tenant`). `<tenant-id>` must be 1-63 characters of `A-Z a-z 0-9 - _ .` |
 | anything else | stored, but grants nothing |
 
 A user's effective role is the **highest** role among their groups (default `viewer`); tenants are the union of
@@ -120,8 +120,8 @@ authentication is logged to the server log only (not the audit file) so unauthen
 
 ## Configuring an IdP
 
-Generic SCIM 2.0 client settings: base URL `https://<zeus-host>/scim/v2`, authentication "HTTP header / bearer
-token" with the value of `ZEUS_OS_SCIM_TOKEN`, unique identifier field `userName`. This server has been tested
+Generic SCIM 2.0 client settings: base URL `https://<zyrion-host>/scim/v2`, authentication "HTTP header / bearer
+token" with the value of `ZYRION_SCIM_TOKEN`, unique identifier field `userName`. This server has been tested
 against its own automated test-suite only, **not against live Okta or Entra ID tenants**, and this page does not
 reproduce vendor UI steps or vendor behaviour claims. What to check in whichever IdP you use:
 
@@ -129,9 +129,9 @@ reproduce vendor UI steps or vendor behaviour claims. What to check in whichever
   generic SCIM 2.0 mode with bearer-token authentication: point it at the base URL and paste the token.
 * Enable create / update / deactivate actions; leave **password sync off** (a password is rejected with `400`).
 * Map `userName` to a value that satisfies the `userName` rules above (for example the sign-in name or mail).
-* Push groups whose names match the mapping table (`zeus-os-editors`, `zeus-os-tenant-acme`, ...). Groups
+* Push groups whose names match the mapping table (`zyrion-editors`, `zyrion-tenant-acme`, ...). Groups
   with other names are stored but grant nothing.
-* Zeus accepts the common client request shapes: `filter=userName eq "..."` / `externalId eq "..."` lookups,
+* Zyrion accepts the common client request shapes: `filter=userName eq "..."` / `externalId eq "..."` lookups,
   PATCH with or without `path`, string booleans (`"True"`/`"False"`) for `active`, member removal by
   `members[value eq "<id>"]` or by value list, and `PUT` of a whole resource.
 * Use the IdP's "test connection" or provisioning log together with `GET /ServiceProviderConfig` when debugging.
@@ -141,14 +141,14 @@ If provisioning fails, the SCIM error body in the IdP's provisioning log states 
 
 ## Operational notes
 
-* SCIM requires the local user store (`ZEUS_OS_LOCAL_USERS_FILE`, default `data/zeus-os-users.json`) to be on
-  persistent storage; if Zeus runs in a mode that does not otherwise initialise it, the first SCIM request
-  creates it (and its break-glass `admin`, with the usual generated or `ZEUS_OS_LOCAL_ADMIN_PASSWORD` password).
+* SCIM requires the local user store (`ZYRION_LOCAL_USERS_FILE`, default `data/zyrion-users.json`) to be on
+  persistent storage; if Zyrion runs in a mode that does not otherwise initialise it, the first SCIM request
+  creates it (and its break-glass `admin`, with the usual generated or `ZYRION_LOCAL_ADMIN_PASSWORD` password).
 * Write operations are serialised in-process; multi-replica deployments must share the data directory (the
   same requirement as the rest of the local auth store).
 * Manual role edits made through `/api/v1/auth/users` to a SCIM-managed user are overwritten by the group mapping
   the next time SCIM changes anything.
-* `ZEUS_OS_SCIM_*` variables are read per request, so the kill-switch and mapping changes need no restart
+* `ZYRION_SCIM_*` variables are read per request, so the kill-switch and mapping changes need no restart
   when set through the process environment; the static token change also takes effect immediately.
 * SCIM requests are not subject to the per-actor API rate limiter; put a reverse-proxy limit in front if the
   endpoint is internet-reachable.

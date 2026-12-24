@@ -1,6 +1,6 @@
 # Using the Dashboard
 
-How the Zeus OS web shell works — so page guides make sense.
+How the Zyvor Zyrion web shell works — so page guides make sense.
 
 ## Surfaces inside the browser
 
@@ -16,7 +16,7 @@ How the Zeus OS web shell works — so page guides make sense.
 
 ## Browse vs workbench (important)
 
-Zeus separates **inventory** from **actions**:
+Zyrion separates **inventory** from **actions**:
 
 - **Browse** (`/vms`, `/pods`, `/nodes`, …) — read, filter, compare, open details.
 - **Workbench** (`/vms/:namespace/:name`, hardware studio, consoles) — start/stop, hot-plug, remote access, guest agent.

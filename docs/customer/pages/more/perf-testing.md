@@ -21,8 +21,8 @@ List and run performance tests defined in the cluster, with live metrics (users/
 
 1. Open `/perf-testing` from the sidebar, workspace switcher, or command palette (⌘K / Ctrl+K).
 2. Read the PageHead / deck line — confirm it matches: List and run performance tests defined in the cluster, with live metrics (users/pods tracked, estimated RPS, error rate,….
-3. Use the center’s primary CTA (create, scan, open workbench, ask Zeus when reasoning is required).
-4. Deterministic navigation and filters call the router directly — do not round-trip those through Ask Zeus.
+3. Use the center’s primary CTA (create, scan, open workbench, ask Zyrion when reasoning is required).
+4. Deterministic navigation and filters call the router directly — do not round-trip those through Ask Zyrion.
 5. Pin frequent pages to Favorites (`/favorites`).
 6. **Empty / fail:** No data → check auth, namespace filter, and that required operators (KubeVirt/CDI/monitoring) are installed; purpose was: List and run performance tests defined in the cluster, with live metrics (users/pods tracked, estima.
 7. **Success:** Live inventory or job progress matches the deck line; you can navigate to a related center without re-auth.

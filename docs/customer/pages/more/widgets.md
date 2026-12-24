@@ -21,8 +21,8 @@ Customizable dashboard widget grid (VM count, capacity, health, events, favorite
 
 1. Open `/widgets` from the sidebar, workspace switcher, or command palette (⌘K / Ctrl+K).
 2. Read the PageHead / deck line — confirm it matches: Customizable dashboard widget grid (VM count, capacity, health, events, favorites, alerts) with layout persistence in th….
-3. Use the center’s primary CTA (create, scan, open workbench, ask Zeus when reasoning is required).
-4. Deterministic navigation and filters call the router directly — do not round-trip those through Ask Zeus.
+3. Use the center’s primary CTA (create, scan, open workbench, ask Zyrion when reasoning is required).
+4. Deterministic navigation and filters call the router directly — do not round-trip those through Ask Zyrion.
 5. Pin frequent pages to Favorites (`/favorites`).
 6. **Empty / fail:** No data → check auth, namespace filter, and that required operators (KubeVirt/CDI/monitoring) are installed; purpose was: Customizable dashboard widget grid (VM count, capacity, health, events, favorites, alerts) with layo.
 7. **Success:** Live inventory or job progress matches the deck line; you can navigate to a related center without re-auth.

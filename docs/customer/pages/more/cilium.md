@@ -21,8 +21,8 @@ Cilium status, endpoints, policies, Hubble packet flows, VM internet-egress cont
 
 1. Open `/cilium` from the sidebar, workspace switcher, or command palette (⌘K / Ctrl+K).
 2. Read the PageHead / deck line — confirm it matches: Cilium status, endpoints, policies, Hubble packet flows, VM internet-egress controls, and a VM policy builder — when Cil….
-3. Use the center’s primary CTA (create, scan, open workbench, ask Zeus when reasoning is required).
-4. Deterministic navigation and filters call the router directly — do not round-trip those through Ask Zeus.
+3. Use the center’s primary CTA (create, scan, open workbench, ask Zyrion when reasoning is required).
+4. Deterministic navigation and filters call the router directly — do not round-trip those through Ask Zyrion.
 5. Pin frequent pages to Favorites (`/favorites`).
 6. **Empty / fail:** No data → check auth, namespace filter, and that required operators (KubeVirt/CDI/monitoring) are installed; purpose was: Cilium status, endpoints, policies, Hubble packet flows, VM internet-egress controls, and a VM polic.
 7. **Success:** Live inventory or job progress matches the deck line; you can navigate to a related center without re-auth.

@@ -1,6 +1,6 @@
 # Email (SMTP) notification channel
 
-Zeus OS can deliver notifications by email through any SMTP relay. Email is a
+Zyvor Zyrion can deliver notifications by email through any SMTP relay. Email is a
 regular notification channel type (`email`) next to Slack, Teams, generic
 webhook and PagerDuty, so it works everywhere a channel does: the Notifications
 page, `POST /api/v1/notifications/channels/{id}/test`, `POST
@@ -20,8 +20,8 @@ Create the channel with `channel_type: "email"` and this `config`:
 | `security` | no | `starttls` (default, upgrade is mandatory), `tls` (implicit TLS), `none` (plaintext) |
 | `username` | with password | SMTP AUTH user |
 | `password` | one of the two | SMTP AUTH password, stored in the channel config, write-only (masked on read) |
-| `password_env` | one of the two | Name of an environment variable on the Zeus OS server holding the password; keeps the secret out of the JSON store. Not masked (it is a name, not a secret) |
-| `from` | yes | `zeus@example.com` or `Zeus OS <zeus@example.com>` |
+| `password_env` | one of the two | Name of an environment variable on the Zyvor Zyrion server holding the password; keeps the secret out of the JSON store. Not masked (it is a name, not a secret) |
+| `from` | yes | `zyrion@example.com` or `Zyvor Zyrion <zyrion@example.com>` |
 | `to` | yes | List of addresses (a comma/semicolon/newline separated string is also accepted); at most 20, duplicates removed |
 | `subject_prefix` | no | Prepended to the subject, e.g. `[prod]` |
 
@@ -31,8 +31,8 @@ Create the channel with `channel_type: "email"` and this `config`:
   "channel_type": "email",
   "config": {
     "host": "smtp.example.com", "port": 587, "security": "starttls",
-    "username": "alerts", "password_env": "ZEUS_OS_SMTP_PASSWORD",
-    "from": "Zeus OS <zeus@example.com>",
+    "username": "alerts", "password_env": "ZYRION_SMTP_PASSWORD",
+    "from": "Zyvor Zyrion <zyrion@example.com>",
     "to": ["ops@example.com", "oncall@example.com"],
     "subject_prefix": "[prod]"
   }
@@ -82,12 +82,12 @@ Same posture as the webhook channels:
   `*.cluster.local`, `*.internal` names are refused.
 - Only ports 25, 465, 587 and 2525 are accepted.
 
-Operator switches (environment of the Zeus OS server; safe defaults are off):
+Operator switches (environment of the Zyvor Zyrion server; safe defaults are off):
 
 | Variable | Effect |
 |----------|--------|
-| `ZEUS_OS_SMTP_ALLOW_PRIVATE=1` | Also permit RFC 1918 / ULA relay addresses and in-cluster hostnames (`mail.mail.svc`). Loopback, link-local/metadata and CGNAT stay blocked. |
-| `ZEUS_OS_SMTP_EXTRA_PORTS=2526,1025` | Additional allowed SMTP ports |
+| `ZYRION_SMTP_ALLOW_PRIVATE=1` | Also permit RFC 1918 / ULA relay addresses and in-cluster hostnames (`mail.mail.svc`). Loopback, link-local/metadata and CGNAT stay blocked. |
+| `ZYRION_SMTP_EXTRA_PORTS=2526,1025` | Additional allowed SMTP ports |
 
 Creating or editing channels needs the Editor role; sending a test needs
 Editor as well. Channels are tenant-scoped like every other channel.
@@ -100,7 +100,7 @@ verify the recipients and body actually received, and the failure path when
 the server rejects a recipient:
 
 ```bash
-cargo test -p zeus-os-web --bins notification_dispatch
+cargo test -p zyrion-web --bins notification_dispatch
 ```
 
 For a manual check against a real relay, create the channel in the UI and press

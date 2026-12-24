@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Lightweight multi-user chat channel for incident collaboration. Marked **labs** in navigation; messages sync through Zeus OS, while slash commands run locally.
+Lightweight multi-user chat channel for incident collaboration. Marked **labs** in navigation; messages sync through Zyvor Zyrion, while slash commands run locally.
 
 ## When to use it
 
