@@ -14,15 +14,6 @@
 | Browse capabilities by theme | Feature Guide |
 | Report a problem | [sales@zyvor.dev](mailto:sales@zyvor.dev); security issues: security@zyvor.dev |
 
-## Printable PDFs
-
-| PDF | Contents |
-|-----|----------|
-| [`Zeus-OS-Customer-README.pdf`](pdf/Zeus-OS-Customer-README.pdf) | This overview |
-| [`Zeus-OS-Getting-Started.pdf`](pdf/Zeus-OS-Getting-Started.pdf) | Access, login, dashboard basics, common workflows |
-| [`Zeus-OS-Page-by-Page.pdf`](pdf/Zeus-OS-Page-by-Page.pdf) | Every dashboard page |
-| [`Zeus-OS-Admin-Basics.pdf`](pdf/Zeus-OS-Admin-Basics.pdf) | Deploy, auth, TLS, ports |
-
 ## Product at a glance
 
 ```text
