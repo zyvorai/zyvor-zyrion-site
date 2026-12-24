@@ -87,7 +87,7 @@ Namespaces may be labeled `zeus-os.io/tenant=<id>`. List APIs filter by tenant f
 
 1. Correct HTTPS URL (and the port that is *not* GuestKit/Machina).
 2. Login instructions for your auth mode.
-3. Link to this customer package: `docs/customer/README.md` (or the PDF set).
+3. Link to this customer package: `docs/customer/README.md`.
 4. Optional: the [feature list](../FEATURES.md).
 
 ## Health checks
