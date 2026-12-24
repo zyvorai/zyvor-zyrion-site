@@ -13,28 +13,6 @@
 | Browse capabilities by theme | [Feature Guide](../zeus-os-customer-feature-guide.md) |
 | Fix a symptom | [Troubleshooting](../handbook/troubleshooting.md) · [FAQ](../handbook/faq.md) |
 
-## Printable PDFs
-
-Build branded PDFs from this Markdown (requires Chrome/Chromium + `ui` deps):
-
-```bash
-node scripts/customer-docs/build-customer-pdfs.mjs
-```
-
-Output lands in [`pdf/`](pdf/):
-
-| PDF | Contents |
-|-----|----------|
-| `Zeus-OS-Customer-README.pdf` | This overview |
-| `Zeus-OS-Getting-Started.pdf` | Access, login, dashboard basics, common workflows |
-| `Zeus-OS-Page-by-Page.pdf` | Complete manual — every dashboard page (~190 pages) |
-| `Zeus-OS-Admin-Basics.pdf` | Deploy, auth, TLS, ports |
-
-The build regenerates both indexes first and validates that every guide exists.
-Check links independently with `node scripts/customer-docs/check-links.mjs`.
-
-Also available: the feature-domain **[Customer Feature Guide PDF](../zeus-os-customer-feature-guide.pdf)** (`node scripts/build-feature-guide.mjs`).
-
 ## Product at a glance
 
 ```text

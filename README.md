@@ -20,7 +20,6 @@
 [![Documentation](https://img.shields.io/badge/Read_the_docs-1d1d1f?style=for-the-badge)](https://zyvorai.github.io/zeus-os/docs/)
 [![Releases](https://img.shields.io/badge/Releases-63e6be?style=for-the-badge)](https://github.com/zyvorai/zeus-os/releases)
 
-[Client overview (PDF)](docs/Zeus-OS-Client-Overview.pdf)
 
 </div>
 
