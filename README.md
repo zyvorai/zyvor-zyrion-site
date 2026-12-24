@@ -20,7 +20,6 @@
 [![Install](https://img.shields.io/badge/Install-0071e3?style=for-the-badge)](docs/customer/install.md)
 [![Releases](https://img.shields.io/badge/Releases-63e6be?style=for-the-badge)](https://github.com/zyvorai/zeus-os-site/releases)
 
-[Client overview (PDF)](docs/Zeus-OS-Client-Overview.pdf)
 
 </div>
 
