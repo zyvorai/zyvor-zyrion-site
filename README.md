@@ -14,7 +14,7 @@
 [![Platforms](https://img.shields.io/badge/Linux-amd64-30d158)](#install)
 [![Auth](https://img.shields.io/badge/auth-OIDC%20%C2%B7%20SAML%20%C2%B7%20LDAP%20%C2%B7%20SCIM-bf5af2)](docs/customer/enterprise-sso.md)
 [![Helm](https://img.shields.io/badge/Helm-OCI%20chart-0f1689?logo=helm&logoColor=white)](#install-options)
-[![License](https://img.shields.io/badge/license-Zyrion%20OS%20EULA-orange)](#license)
+[![License: Zyvor Production v2.0](https://img.shields.io/badge/License-Zyvor%20Production%20v2.0-0071e3)](LICENSE)
 
 [![Documentation](https://img.shields.io/badge/Read_the_docs-1d1d1f?style=for-the-badge)](docs/customer/README.md)
 [![Install](https://img.shields.io/badge/Install-0071e3?style=for-the-badge)](docs/customer/install.md)
@@ -697,10 +697,8 @@ More at [zyvor.dev](https://zyvor.dev).
 
 ## License
 
-Zyvor Zyrion is distributed under the Zyvor Zyrion EULA. The licence text will be added before the first release. It covers the Mac app too. No open-source licence is granted to any part of it.
+Source-available under the [Zyvor Production Licence v2.0](LICENSE) (SPDX `LicenseRef-Zyvor-Production-2.0`). Copyright © 2026 Zyvor AI Labs Private Limited.
 
-Price: INR 2,20,999 per node per year including 18% GST in India; US$2,230 per node per year excl. tax outside India. A free 30-day trial key and 30-day proof of concept are available: write to sales@zyvor.dev. Buy / get a quote: https://zyvor.dev/buy#zyrion.
+**Free, with no order** ([Zyrion Site Free Use Addendum](FREE-USE-ADDENDUM.md)): evaluate on any number of nodes for 60 days (no production use), or run up to 3 nodes, production included. Other use needs a paid Order.
 
 Prices: INR incl. 18% GST in India; US dollars excl. tax elsewhere (VAT, GST or sales tax added where applicable). Pay online by UPI, card or netbanking; international cards work (charged in rupees). Orders of USD 5,000 or more and quotes are invoiced in USD through Skydo. Custom pricing: contact sales@zyvor.dev.
-
-<div align="center"><sub>© ZYVORAI LABS PRIVATE LIMITED</sub></div>
