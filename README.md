@@ -85,15 +85,9 @@ Real captures from a running Zyvor Zyrion lab (a small single-node cluster with 
 
 **Machines.** Highlights, search and the one primary action on top; each VM shows its real console screenshot (a VM with none says so, instead of drawing a fake one). Click a VM to open its own full page.
 
-### Start a machine and log in
-
-![Stopping and starting a machine, watching it boot in the console, and logging in](docs-assets/motion/vm-start-console.gif)
-
-Stop and start a machine from its own page, watch it boot in the live console, log in, and go back to the fleet. Recorded on the lab cluster; node names are masked in these captures.
-
 ![Home](docs-assets/screens/home-dark.jpg)
 
-**Home.** Fleet status, an Ask Zyra brief built from signals Zyrion already computed, and the headline numbers.
+**Home.** Fleet health, machines, nodes, monthly cost and quick actions. Names and console previews in these captures are blurred.
 
 ### More pages
 
