@@ -626,7 +626,7 @@ _Built-in evidence-first LLM, copilots, blueprints, marketplace, and a developer
 
 | Feature | What it does |
 |---|---|
-| **AI Center & Copilot** | Built-in LLM (in-cluster Ollama or Forge gateway) for evidence-first, auditable assistance. |
+| **AI Center & Copilot** | Built-in LLM (in-cluster Ollama or Zynera gateway) for evidence-first, auditable assistance. |
 | **Autonomous AI Ops** | AI-driven analysis, troubleshooting, and recommendation generation grounded in live cluster state. |
 | **Natural-Language Command & Search** | NLP-driven command bar and universal search across the estate. |
 | **RAG Template Catalog** | Retrieval-augmented generation over the template catalog using Qdrant and local embeddings. |
