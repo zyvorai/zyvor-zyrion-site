@@ -42,7 +42,7 @@ It is for platform teams that run KubeVirt virtual machines and want one place t
 
 **Try it:** the public demo is unavailable at present. For a walkthrough or a trial write to [sales@zyvor.dev](mailto:sales@zyvor.dev).
 **Read:** the [docs](docs/customer/README.md): install, getting started, admin basics, enterprise SSO and a page-by-page guide.
-**Licence:** Zyvor Zyrion is distributed under the Zyvor Zyrion EULA. No open-source licence is granted ([details](#license)). **Price:** INR 2,20,999 per node per year including 18% GST in India; US$2,230 per node per year excl. tax outside India. **Buy / get a quote:** [zyvor.dev/buy](https://zyvor.dev/buy#zyrion) · [sales@zyvor.dev](mailto:sales@zyvor.dev).
+**Buy / get a quote:** [zyvor.dev/buy](https://zyvor.dev/buy#zyrion) · [sales@zyvor.dev](mailto:sales@zyvor.dev).
 
 ## Capabilities
 
@@ -214,10 +214,14 @@ The full catalogue, feature by feature: [docs/FEATURES.md](docs/FEATURES.md).
 
 More at [zyvor.dev](https://zyvor.dev).
 
-## License
+## Licence
 
-Source-available under the [Zyvor Production Licence v2.0](LICENSE) (SPDX `LicenseRef-Zyvor-Production-2.0`). Copyright © 2026 Zyvor AI Labs Private Limited.
+**Free** on up to 3 nodes for your own use, production included.\
+**Free to evaluate** for 60 days on any number of nodes (not for production).\
+**Anything else** needs a paid order: [pricing](https://zyvor.dev/pricing) · sales@zyvor.dev
 
-**Free, with no order** ([Zyrion Site Free Use Addendum](FREE-USE-ADDENDUM.md)): evaluate on any number of nodes for 60 days (no production use), or run up to 3 nodes, production included. Other use needs a paid Order.
+Source-available under the [Zyvor Production Licence v2.0](LICENSE) with the
+[Free Use Addendum](FREE-USE-ADDENDUM.md). Those files are the terms; this is a summary.
+Earlier releases keep the licence they shipped with.
 
-Prices: INR incl. 18% GST in India; US dollars excl. tax elsewhere (VAT, GST or sales tax added where applicable). Pay online by UPI, card or netbanking; international cards work (charged in rupees). Orders of USD 5,000 or more and quotes are invoiced in USD through Skydo. Custom pricing: contact sales@zyvor.dev.
+Zyvor Zyrion itself is distributed under the Zyvor Zyrion EULA; no open-source licence is granted.
