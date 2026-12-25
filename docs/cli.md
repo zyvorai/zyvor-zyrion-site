@@ -2,7 +2,7 @@
 
 Headless command-line tool built on the same Rust library as the TUI and web server.
 
-**Availability:** `zyrion-cli` is not published as a download yet. The public image and the 0.3.0 binary bundle contain only the web server. Ask [sales@zyvor.dev](mailto:sales@zyvor.dev). This page is the command reference.
+**Availability:** the CLI is in the 0.5.1 Linux bundles on the [releases page](https://github.com/zyvorai/zyvor-zyrion-site/releases), under its earlier name `zeus-os-cli`. The container image contains only the web server. This page is the command reference.
 
 There are two kinds of commands.
 

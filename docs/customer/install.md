@@ -16,7 +16,7 @@ This page covers the Helm chart `oci://ghcr.io/zyvorai/charts/zyrion`, version 0
 | Permission to create cluster-wide roles | The chart installs a ClusterRole and a ClusterRoleBinding. |
 | Network access to `ghcr.io` | Or mirror the chart and image first: [Air-gapped install](../AIR_GAPPED_INSTALL.md). |
 
-Commands to install KubeVirt, CDI, the optional snapshot support, `kubectl` and `helm`: [Install the dependencies](https://github.com/zyvorai/zyvor-zyrion-site#install-the-dependencies).
+Commands to install KubeVirt, CDI, the optional snapshot support, `kubectl` and `helm`: [Install the dependencies](dependencies.md).
 
 The pod requests 100m CPU and 128Mi of memory and is limited to 500m and 256Mi.
 
@@ -37,8 +37,9 @@ kubectl get storageclass
 |------|-----------|
 | Helm chart `oci://ghcr.io/zyvorai/charts/zyrion` 0.5.1 | Not published yet |
 | Container image `ghcr.io/zyvorai/zyrion-web` 0.5.1 (web dashboard and API) | Not published yet |
-| Linux binary bundle, Mac app DMG | Not attached to a release in this repository at present. Ask [sales@zyvor.dev](mailto:sales@zyvor.dev). |
-| Terminal UI (`zyrion`) and CLI (`zyrion-cli`) | In the Linux binary bundles (amd64 and arm64) attached to each [release](https://github.com/zyvorai/zyvor-zyrion-site/releases), next to `zyrion-web` and the web UI. The container image contains only the web server, `zyrion-web`. Everything else on this page works without them. |
+| Linux binary bundle | On the [0.5.1 release](https://github.com/zyvorai/zyvor-zyrion-site/releases/tag/v0.5.1), under the earlier name Zeus OS |
+| Mac app DMG | Not attached to a release in this repository at present. Ask [sales@zyvor.dev](mailto:sales@zyvor.dev). |
+| Terminal UI (`zyrion`) and CLI (`zyrion-cli`) | In the 0.5.1 Linux bundles (amd64 and arm64) on the [releases page](https://github.com/zyvorai/zyvor-zyrion-site/releases), where they are still named `zeus-os` and `zeus-os-cli`. The container image contains only the web server, `zyrion-web`. Everything else on this page works without them. |
 
 There are no signatures or SBOM files for the chart or image yet.
 

@@ -6,6 +6,8 @@ A native macOS client for a running Zyvor Zyrion server, built with SwiftUI. It 
 - **Download:** not attached to a release in this repository at present. Ask [sales@zyvor.dev](mailto:sales@zyvor.dev).
 - Version 1.0.0 is signed with a Developer ID and notarized by Apple. Two limits of that build: it does not run in the App Sandbox, and it has no licence key screen.
 
+Full feature list, with what is only unit-tested: [What the Mac app does today](macos-features.md).
+
 ## Install, verify, remove
 
 Open the DMG and drag Zyrion to Applications. If a checksum file comes with the DMG, check it first with `shasum -a 256 -c <checksum file>` in the same folder.
