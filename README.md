@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="social/og.png" alt="Zyvor Zyrion: Every VM. One control plane." width="100%">
+<img src="docs/assets/hero.svg" width="100%" alt="Zyvor Zyrion: Every VM. One control plane.">
 
 # Zyvor Zyrion
 
