@@ -1,6 +1,6 @@
 # Install the dependencies
 
-What a cluster and your workstation need before installing Zyvor Zyrion. [Back to the README](../../README.md)
+What a cluster and your workstation need before installing Zyvor Zyrion. [Back to the README](https://github.com/zyvorai/zyvor-zyrion-site#readme)
 
 Zyvor Zyrion needs a cluster that already runs KubeVirt (it does not install it), plus a few client tools on the machine you install from. Skip whatever you already have. The versions are the ones to use with this guide; permissions and the other prerequisites are listed in [Install, upgrade and uninstall](install.md#prerequisites).
 
