@@ -1,6 +1,6 @@
 # What the Mac app does today
 
-The native macOS client, screen by screen. [Back to the README](../README.md) · [Mac app guide](macos.md)
+The native macOS client, screen by screen. [Back to the README](https://github.com/zyvorai/zyvor-zyrion-site#readme) · [Mac app guide](macos.md)
 
 - Sign in to one or more saved servers; the session token can optionally be stored in the Keychain.
 - **Overview**: measured cluster CPU and memory, machines running, and a node table.

@@ -114,7 +114,6 @@ API: `/api/v1` on the same host as the dashboard. OpenAPI lives under **Develope
 | VM operator | [Page guides — Core](pages/README.md#core) |
 | Platform admin | [Admin basics](admin-basics.md) |
 | Security / network | [PacketWolf](pages/more/packetwolf.md) |
-| Full capability map | [Feature Guide](../zyrion-customer-feature-guide.md) |
 
 ---
 

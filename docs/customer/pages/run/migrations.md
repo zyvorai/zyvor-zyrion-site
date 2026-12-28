@@ -34,7 +34,7 @@ Use `https://<host>:30050/` (NodePort) or your ingress URL — never publish lab
 Use **Batch migrate** on `/migrations` to move several VMs in one run: pick running VMs, set
 the concurrency limits, **Preview plan**, tick the review confirmation, then **Execute plan**.
 If anything changed since the preview, nothing starts and you get the updated plan. **Abort batch**
-stops new migrations only; running ones finish. Details: [BATCH_MIGRATION.md](../../../features/BATCH_MIGRATION.md).
+stops new migrations only; running ones finish.
 
 ## Related pages
 

@@ -228,4 +228,3 @@ Every dashboard route, including screens without a deep guide, is listed in the
 
 161 guides. Regenerate this index with `node scripts/customer-docs/generate-guide-index.mjs`.
 
-Capability-oriented reference (not page-oriented): [Feature Guide](../../zyrion-customer-feature-guide.md).
