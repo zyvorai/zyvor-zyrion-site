@@ -1,0 +1,4746 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The visual control plane for KubeVirt virtual machines and Kubernetes infrastructure. Documentation.">
+      
+      
+      
+        <link rel="canonical" href="https://zyvorai.github.io/zyvor-zyrion-site/docs/macos-features/">
+      
+      
+        <link rel="prev" href="../cli/">
+      
+      
+        <link rel="next" href="../macos/">
+      
+      
+      <link rel="icon" href="../assets/zyrion-icon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.50">
+    
+    
+      
+        <title>What the Mac app does today - Zyvor Zyrion</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.a40c8224.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zyvor Zyrion">
+  <meta property="og:title" content="What the Mac app does today · Zyvor Zyrion docs">
+  <meta property="og:description" content="The visual control plane for KubeVirt virtual machines and Kubernetes infrastructure. Documentation.">
+  <meta property="og:url" content="https://zyvorai.github.io/zyvor-zyrion-site/docs/macos-features/">
+  <meta property="og:image" content="https://zyvorai.github.io/zyvor-zyrion-site/social/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Zyvor Zyrion: Every VM. One control plane.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://zyvorai.github.io/zyvor-zyrion-site/social/og.png">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#what-the-mac-app-does-today" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://zyvorai.github.io/zyvor-zyrion-site/" title="Zyvor Zyrion" class="md-header__button md-logo" aria-label="Zyvor Zyrion" data-md-component="logo">
+      
+  <img src="../assets/zyrion-icon.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Zyvor Zyrion
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              What the Mac app does today
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://zyvorai.github.io/zyvor-zyrion-site/" title="Zyvor Zyrion" class="md-nav__button md-logo" aria-label="Zyvor Zyrion" data-md-component="logo">
+      
+  <img src="../assets/zyrion-icon.svg" alt="logo">
+
+    </a>
+    Zyvor Zyrion
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Zyvor Zyrion documentation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AIR_GAPPED_INSTALL/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Air-gapped install
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTENT_LIBRARY/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Content library: signed template bundles between Zyrion instances
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EMAIL_NOTIFICATIONS/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Email (SMTP) notification channel
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../FEATURES/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Zyvor Zyrion features
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SCIM/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SCIM 2.0 provisioning
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../WEBAUTHN/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    WebAuthn second factor (passkeys / security keys)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    zyrion-cli
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    What the Mac app does today
+  </span>
+  
+
+      </a>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../macos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Mac app
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Api
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            Api
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Zyvor Zyrion REST API reference (OpenAPI)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Customer
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            Customer
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Zyvor Zyrion — Customer Documentation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/PAGE_INDEX/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Zyvor Zyrion — Complete page index
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/admin-basics/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Admin Basics (Customer Deployments)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/dependencies/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Install the dependencies
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/enterprise-sso/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Enterprise SSO / OIDC (Keycloak)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/getting-started/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Getting Started with Zyvor Zyrion
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/install/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Install, upgrade and uninstall
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/using-the-dashboard/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Using the Dashboard
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/workflows/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Common workflows
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_12_10" id="__nav_12_10_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Pages
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_12_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12_10">
+            <span class="md-nav__icon md-icon"></span>
+            Pages
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Page-by-page guides
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12_10_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_12_10_2" id="__nav_12_10_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Centers
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_12_10_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12_10_2">
+            <span class="md-nav__icon md-icon"></span>
+            Centers
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/centers/applications/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Application Center
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/centers/approvals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Approvals
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/centers/auth-audit/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Auth audit log
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/centers/backup-dr/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Backup &amp; DR
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/centers/console-sessions/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Console Sessions
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/centers/developer-center/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Developer Center
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/centers/edge-center/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Edge Center
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/centers/forge/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Forge
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/centers/identity-center/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Users &amp; access
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/centers/infra-browser/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Infrastructure browser
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/centers/kubernetes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Kubernetes Center
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/centers/marketplace/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Marketplace
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/centers/migration-factory/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Migration Command Center
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/centers/onboarding/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Cluster onboarding
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/centers/patch-center/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Patch Center
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/centers/plugins/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Plugins
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/centers/reports/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Reports
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/centers/restore-wizard/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Restore Wizard
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/centers/support/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Support
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/centers/tasks/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tasks
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/centers/time-machine/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Time Machine
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/centers/vm-groups/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    VM Groups
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/centers/war-room/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    War Room
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/centers/workspace/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Resource map
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12_10_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_12_10_3" id="__nav_12_10_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Cluster
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_12_10_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12_10_3">
+            <span class="md-nav__icon md-icon"></span>
+            Cluster
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/cluster/blueprints/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Blueprints
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/cluster/cilium-enterprise-networking/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Enterprise networking
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/cluster/customization-profiles/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Customization Profiles
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/cluster/datavolumes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DataVolumes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/cluster/device-plugins/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Device Plugins
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/cluster/disk-manager/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Disk Manager
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/cluster/gpu/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GPU Devices
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/cluster/hpa/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    HPA
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/cluster/image-factory/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Image Factory
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/cluster/image-library/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Image Library
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/cluster/image-registry/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Image Registry
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/cluster/metallb-external-ips/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    MetalLB &amp; external IPs
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/cluster/network-attachments/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Networks
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/cluster/nodes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Nodes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/cluster/pods/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pods
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/cluster/priority-classes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Priority Classes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/cluster/pvc-resize/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    PVC Resize
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/cluster/runtime-classes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Runtime Classes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/cluster/services/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Services
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/cluster/storage/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Storage
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/cluster/taints/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Taints
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/cluster/templates/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Templates
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/cluster/vpa/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    VPA
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/cluster/windows-via-kryton/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Windows via Kryton
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12_10_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_12_10_4" id="__nav_12_10_4_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Consoles
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_12_10_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12_10_4">
+            <span class="md-nav__icon md-icon"></span>
+            Consoles
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/consoles/consolehub/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ConsoleHub
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/consoles/overview/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Consoles &amp; remote access
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12_10_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_12_10_5" id="__nav_12_10_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Core
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_12_10_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12_10_5">
+            <span class="md-nav__icon md-icon"></span>
+            Core
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/core/favorites/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Favorites
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/core/home/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home (Mission Control)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/core/instance-types/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Instance types
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/core/vm-compare/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Compare VMs
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/core/vm-setup/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    VM setup (create a machine)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/core/vm-workbench/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    VM workbench
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/core/vmirs/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    VM fleets (VMIRS)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/core/vmis/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    VM Instances (VMI)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/core/vms/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Virtual Machines
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12_10_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_12_10_6" id="__nav_12_10_6_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Cost
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_12_10_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12_10_6">
+            <span class="md-nav__icon md-icon"></span>
+            Cost
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/cost/budget-alerts/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Budget Alerts
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/cost/chargeback/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Chargeback
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/cost/cost-allocation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Cost Allocation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/cost/cost-estimator/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Cost Estimator
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/cost/cost-intelligence/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Cost Intelligence
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/cost/costs/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Costs
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/cost/rightsizing/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Rightsizing
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/cost/sla/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SLA Dashboard
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/cost/spot-savings/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Spot Savings
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12_10_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_12_10_7" id="__nav_12_10_7_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    More
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_12_10_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12_10_7">
+            <span class="md-nav__icon md-icon"></span>
+            More
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/ai-center/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    AI Center
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/anomaly-detector/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Anomaly Detector
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/api-docs/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    API Docs
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/api-playground/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    API Playground
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/argocd/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ArgoCD
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/ask-zyra/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ask Zyra
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/auto-remediation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Auto-Remediation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/catalog/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Catalog
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/chaos-engineering/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Chaos Engineering
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/cicd/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    CI/CD
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/cilium/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Cilium CNI
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/cluster-upgrade/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Cluster Upgrade
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/database-ops/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Database Ops
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/debug/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Debug
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/dependencies/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Dependencies
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/deployment-strategies/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Deployment Strategies
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/disaster-recovery/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Disaster Recovery
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/dns/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DNS
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/gitops/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GitOps
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/helm/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Helm Releases
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/iac/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    IaC
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/kernel/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Kernel Info
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/kustomize/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Kustomize
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/multi-cluster/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Multi-Cluster
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/network-flow/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Network Flow
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/nlp-command/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    NLP Command
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/operators/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Operators
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/optimization/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Optimization
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/packetwolf/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    PacketWolf VM Guard
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/perf-testing/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Performance Testing
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/placement-advisor/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Placement Advisor
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/placement/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Placement
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/progressive-delivery/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Progressive Delivery
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/provider-portal/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Provider Portal
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/resource-tagging/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Resource Tags
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/service-mesh-detail/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Mesh Detail
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/shortcuts/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Shortcuts
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/status-page/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Status Page
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/terminal/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Terminal
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/topology-manager/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Topology Mgr
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/topology/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Topology
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/webhook-tester/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Webhook Tester
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/more/widgets/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Widgets
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12_10_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_12_10_8" id="__nav_12_10_8_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Observe
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_12_10_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12_10_8">
+            <span class="md-nav__icon md-icon"></span>
+            Observe
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/observe/alerting/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Alerts
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/observe/apm/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    APM
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/observe/attention/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Attention
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/observe/capacity/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Capacity
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/observe/containers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Containers
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/observe/custom-metrics/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Custom Metrics
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/observe/events/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Events
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/observe/forecasting/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Forecasting
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/observe/heatmap/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Resource Heatmap
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/observe/host/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Host Info
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/observe/incident-chat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Incident chat
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/observe/incidents/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Incidents
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/observe/logs-explorer/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Logs Explorer
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/observe/monitoring/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Monitoring Targets
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/observe/network-info/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Network Info
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/observe/slo-manager/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SLO Manager
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/observe/system-health/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    System Health
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/observe/vm-monitor/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    VM Monitor
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12_10_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_12_10_9" id="__nav_12_10_9_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Run
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_12_10_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12_10_9">
+            <span class="md-nav__icon md-icon"></span>
+            Run
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/run/autoscaler/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    AutoScaler
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/run/backup-wizard/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Backup Wizard
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/run/cluster-autoscaling/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Cluster Autoscale
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/run/migrations/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Live Migrations
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/run/node-drain/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Node Drain
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/run/operations/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Operations
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/run/snapshots/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Snapshots
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/run/velero/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Velero
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/run/windows-licensing/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Windows Licensing
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/run/workflows/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Workflows
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12_10_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_12_10_10" id="__nav_12_10_10_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Security
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_12_10_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12_10_10">
+            <span class="md-nav__icon md-icon"></span>
+            Security
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/security/admission-control/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Admission control
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/security/affinity-rules/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Affinity Rules
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/security/certificates/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Certificates
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/security/change-approval/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Change Approval
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/security/cloudos-policies/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Policies
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/security/compliance/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Compliance
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/security/external-secrets/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    External Secrets
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/security/image-scanning/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Image Scanning
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/security/opa/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    OPA Gatekeeper
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/security/pdb/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    PDB
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/security/security/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Security
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/security/tenancy/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tenancy
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/security/users/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Users
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12_10_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_12_10_11" id="__nav_12_10_11_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Settings
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_12_10_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12_10_11">
+            <span class="md-nav__icon md-icon"></span>
+            Settings
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/settings/settings-advanced/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Settings — Advanced
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/settings/settings-ai-providers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Settings — AI providers
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/settings/settings-api-access/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Settings — API access
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/settings/settings-appearance/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Settings — Appearance
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/settings/settings-backup-dr/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Settings — Backup &amp; DR
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/settings/settings-general/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Settings — General
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/settings/settings-network/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Settings — Network
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/settings/settings-security/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Settings — Security
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer/pages/settings/settings/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Settings
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="what-the-mac-app-does-today">What the Mac app does today</h1>
+<p>The native macOS client, screen by screen. <a href="../README.md">Back to the README</a> · <a href="../macos/">Mac app guide</a></p>
+<ul>
+<li>Sign in to one or more saved servers; the session token can optionally be stored in the Keychain.</li>
+<li><strong>Overview</strong>: measured cluster CPU and memory, machines running, and a node table.</li>
+<li><strong>Machines</strong>: sortable, searchable table with an inspector showing CPU, memory, network and disk history (15 minute, 1 hour and 6 hour ranges).</li>
+<li><strong>Start, stop and restart</strong> for editor and admin roles; stop and restart ask first. Viewers get a read-only app.</li>
+<li><strong>Alerts</strong>: table of active alerts with severity, resource, value against threshold and state. Editors and admins can acknowledge one or several at once.</li>
+<li><strong>Alerting and SLO writes</strong> (editors and admins): resolve alerts; create, edit and delete alert rules; create email (SMTP) notification channels, enable or disable them, and delete channels; create SLOs. Channel passwords are typed into a secure field, sent once and never shown again, and channels can be tested with a confirmed "Send Test" action. Not yet in the app: channel types other than email (the server's dashboard has no channel-creation form to take the format from) and SLO delete (the server has no such route).</li>
+<li><strong>Snapshots</strong>: list, take (optionally freezing guest filesystems) and delete VM snapshots. <strong>Backups</strong>: Velero schedules, VM backups and totals, read-only for now.</li>
+<li><strong>Cost</strong>: modelled monthly and daily cost, a per-machine table, a cost-by-component chart, and savings, from your configured price model (estimates, not invoices).</li>
+<li><strong>Capacity</strong>: current usage against thresholds, projected utilisation chart and forecasts. <strong>Optimization</strong>: right-sizing recommendations. <strong>FinOps</strong>: unit prices (editable by editors and admins), recorded cost history, budgets (list, create, edit and delete; cluster, tenant or namespace scope, alert thresholds and notification channels).</li>
+<li><strong>Audit</strong>: searchable event table with a warnings filter (on a stock install these are Kubernetes events). <strong>Compliance</strong>: score, passed and failed controls per framework.</li>
+<li><strong>Storage</strong>: capacity, claims, volumes and storage classes; <strong>DR Plans</strong>, <strong>Velero</strong> and <strong>Disks &amp; Images</strong> lists, all read-only. Editors and admins can restore a VM backup from Backups after a confirmation (the restore request is unit-tested only, not exercised against a live server).</li>
+<li><strong>Respond</strong> (read-only): alert rules, notification channels (names and types only, never secrets), notification history, SLOs with error-budget gauges, incidents with cluster health, and a tenancy overview.</li>
+<li><strong>Machine detail</strong>: disks, guest network and OS (once the guest agent connects) and recent changes in the inspector; pause or resume, clone, clone from a snapshot and delete (each confirms); view and edit cloud-init user-data; read-only guest-agent views (OS, network, processes, users, filesystems).</li>
+<li><strong>Security, read-only</strong>: tap a compliance framework for control detail; <strong>Access</strong> (RBAC roles, bindings, service accounts, findings), <strong>Image Scanning</strong> (severity breakdown), <strong>Policies</strong> (Kyverno, admission, Gatekeeper) and <strong>Network Policies</strong> (Kubernetes and Cilium).</li>
+<li><strong>Migrations</strong>: migration list plus a live-migrate action (preflight check first, then a confirmation); <strong>Templates</strong> browser (templates and instance types, read-only); <strong>VM Groups</strong> with group start, stop and restart. The migrate and group-action requests are unit-tested only, not exercised against a live server.</li>
+<li><strong>Machine writes</strong> (editor and admin): a <strong>New Machine</strong> sheet on the Machines toolbar (from an instance type, preference and disk size via a generated KubeVirt manifest that you review before it is sent to <code>POST /vms</code>; or from a namespaced template via the instantiate endpoint; built-in templates are not offered because the API has no address for them); <strong>multi-select</strong> in the Machines table with bulk start, stop and restart (<code>/vms/bulk</code>, a confirmation listing the machines, and a report of which ones failed); and <strong>label editing</strong> in the inspector (<code>/vms/labels/apply</code>, removal asks first). These requests are unit-tested against a stubbed session only and were not exercised against a live server.</li>
+<li><strong>Network</strong> (read-only): overview with Multus attachments and Kubernetes policies, services with ingress and MetalLB pools, Cilium status, encryption and endpoint identities, PacketWolf VM shield status, and DNS and IPAM.</li>
+<li><strong>Kubernetes resources</strong> (read-only): <strong>Workloads</strong> (deployments, StatefulSets, DaemonSets, jobs, CronJobs), <strong>Config</strong> (ConfigMaps, service accounts, secrets, TLS secrets, certificates, external secrets), <strong>VM Objects</strong> (instances, replica sets, exports, templates) and <strong>Cluster Resources</strong> (storage, snapshot and ingress classes, CRDs, port forwards). Secrets show names, types and ages only; values and tokens are never decoded.</li>
+<li><strong>System integration</strong>: optional notification banners for new critical or warning alerts (off by default; alerts already firing at connect never notify); a Settings window (⌘,) with refresh interval, notifications, default server and "Sign out and forget"; Sign Out (⇧⌘O); Shortcuts actions to start, stop, restart and read the status of a machine (stop and restart ask for confirmation); machine names in Spotlight; and a <strong>certificate trust prompt</strong> for self-signed servers that shows the SHA-256 fingerprint and pins that one certificate per saved server (system validation is never disabled, and a changed certificate prompts again).</li>
+<li><strong>Identity and platform, read-only</strong>: users, sessions and SSO status; API token names and scopes (never values); multi-cluster fleet; nodes (with cordon state) and host hardware; plugins, log shipping and maintenance windows.</li>
+<li><strong>Automation and delivery, read-only</strong>: <strong>Tasks</strong> and scheduled operations; <strong>Workflows</strong> (definitions, executions, remediation playbooks); <strong>Helm</strong> releases with revision history; <strong>GitOps</strong> (Flux kustomizations, Helm releases, sources, Argo CD apps); <strong>Delivery</strong> (deployments, environments, pipelines, runs, change approvals). No run, apply or approve actions.</li>
+<li><strong>Automation, delivery and storage writes</strong> (editor and admin, each behind a confirmation that names the target; all request shapes are unit-tested only, none was exercised against a live server): run a workflow (no input), cancel a task, delete a scheduled operation, approve or reject a change approval with a comment, create a volume claim, grow a claim (never shrink), delete a volume snapshot, and create a Velero backup schedule. Not offered: scheduled-operation enable/disable and Flux reconcile (no endpoint), Argo sync (its endpoint addresses a different app list than the one shown) and Helm rollback is now offered per revision in the Helm history table (confirmation first). Budget create/edit and Helm rollback use request bodies read from the server's own dashboard bundle (the OpenAPI spec leaves them undefined); they are unit-tested for request shape only, and no write was exercised against a live server.</li>
+<li><strong>Observe, read-only</strong>: <strong>Logs</strong> (pod log tail with level and text filters, namespace error stats), <strong>Events</strong> (anomalies, timeline, incidents), <strong>Topology</strong> (nodes with their machines, plus the cluster flight recorder chart), <strong>APM</strong> services, <strong>AI Center</strong> (provider status, doctor summary, guest findings) and <strong>Chaos</strong> experiments. Log search and AI chat are not included because they send requests (POST).</li>
+<li><strong>Delivery, operators, catalog and add-ons, read-only</strong>: <strong>Operators</strong> (with subscriptions, catalog sources, install plans, groups), <strong>Catalog</strong> (apps, Helm, marketplace, blueprints, image factory), <strong>Rollouts</strong> (deployment strategies, progressive delivery, Kustomize, IaC), <strong>Platform Add-ons</strong> (NMState, Gateway API, Netra, Kryton, registry and dependency graphs) and <strong>Lifecycle</strong> (patch center, node lifecycle, webhooks and admission webhooks, names and events only; URLs, secrets and CA bundles are dropped on decode).</li>
+<li><strong>Detail views</strong>: select a node on Nodes &amp; Hosts for an inspector with conditions, capacity against allocatable, drain status, problems and its pods; editors and admins can uncordon a cordoned node (after a confirmation; the node-cordon request is not exposed because the server's only cordon route also migrates or stops VMs). <strong>Host Detail</strong> (interfaces, PCI devices, services), <strong>Workflow Runs</strong> (steps and logs), <strong>SLO Budgets</strong> (error budget and history), <strong>RBAC</strong> (roles, bindings, your permissions), and read-only lists for image-scan policies, registries and exceptions, compliance policies and reports, Gatekeeper violations, service mesh, service registry, service dependencies, and traces, spans and exporters. The uncordon action has been unit-tested for request shape only, not run against a live server.</li>
+<li><strong>Platform, admin and licensing, read-only</strong>: four screens under Platform. <strong>Platform Admin</strong> (server status, preflight, dashboard, client config, infrastructure tree, host groups, platform profiles, Gateway API), <strong>Licensing &amp; Onboarding</strong>, <strong>ACLs &amp; Search</strong> (object ACLs, universal search) and <strong>Integrations</strong> (API versioning, GraphQL capabilities). Keys, tokens, passwords and webhook URLs are dropped when a response is decoded and never shown. Not included: SCIM (not served by the server tested), MCP (POST only) and the admin backup download (it is a full database dump).</li>
+<li><strong>Observability, data and testing, read-only</strong>: five screens (Metrics &amp; Dashboards, Activity &amp; Health with a Swift Charts heatmap, Databases, Testing, Operations) that browse custom metrics and dashboards, Prometheus resources, tracing exporters, activity and health, DB ops and data management, load-test and performance status, and backup schedules, cost, SLO management, SIEM config (secrets masked) and automation as searchable tables. Nothing starts a test, run or remediation; most lists are empty on a stock install.</li>
+<li>A menu bar item with machines running and active alert count.</li>
+<li>
+<p>Live updates by polling (every 5 seconds in front, slower behind, with backoff when the server is unreachable).</p>
+</li>
+<li>
+<p><strong>Scheduling and cluster policy, read-only</strong>: five grouped screens, each with a picker over related feeds. <strong>Placement</strong> (affinity rules and violations, pod affinities, node taints, pod tolerations, topology manager), <strong>Classes &amp; Budgets</strong> (priority classes, runtime classes, pod disruption budgets), <strong>Quotas &amp; Governance</strong> (quotas, allocations, resource pools, tagging), <strong>Autoscaling</strong> (HPA, VPA, cluster autoscaling, forecasts) and <strong>Devices &amp; Hosts</strong> (device plugins, GPUs, host groups). Priority classes and disruption budgets are typed tables; the rest are searchable JSON tables with a record inspector. The limit-range endpoints answer 403 for an admin on the test server, so they are not shown.</p>
+</li>
+<li><strong>Consoles</strong>: a text-mode serial console for a running machine (from the inspector), a pod terminal, "Graphical Console…" (a native RFB/VNC client: raw and CopyRect encodings, mouse and keyboard, Ctrl+Alt+Del; editors and admins only; sessions are shared, never exclusive), and "Graphical Console in Browser" as a fallback, and read-only console access requests and JIT grants. Line-oriented only (no full-screen programs); console sessions are unit-tested only, not yet exercised against a live server. The native VNC client was only tested against a scripted fake server, never a real VM; it offers just Raw and CopyRect, so expect bandwidth-heavy updates, and it has no VNC-password or clipboard support.</li>
+</ul>
+<p><strong>Status</strong>: the app has no known unbuilt screens for endpoints the server documents with a usable contract. Not yet exercised against a live server: write actions, both consoles (serial and VNC), notifications, Shortcuts actions and the certificate trust prompt (unit-tested and compiled only). Not possible with the current server API: cluster cordon and drain, containment listing (the Containments screen remembers ids this Mac created), channel types other than email, and SLO delete.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "..", "features": [], "search": "../assets/javascripts/workers/search.f8cc74c7.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.60a45f97.min.js"></script>
+      
+    
+  </body>
+</html>
