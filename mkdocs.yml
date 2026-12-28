@@ -2,7 +2,7 @@
 # The logo and the site title link back to the landing page at the Pages root.
 site_name: Zyvor Zyrion
 site_description: The visual control plane for KubeVirt virtual machines and Kubernetes infrastructure. Documentation.
-site_url: https://zyvorai.github.io/zyrion-site/docs/
+site_url: https://zyvorai.github.io/zyvor-zyrion-site/docs/
 docs_dir: docs
 theme:
   name: material
@@ -21,4 +21,4 @@ theme:
       accent: blue
       toggle: {icon: material/weather-sunny, name: Switch to light mode}
 extra:
-  homepage: https://zyvorai.github.io/zyrion-site/
+  homepage: https://zyvorai.github.io/zyvor-zyrion-site/
