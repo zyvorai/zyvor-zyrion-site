@@ -88,7 +88,6 @@ Namespaces may be labeled `zyrion.zyvor.dev/tenant=<id>`. List APIs filter by te
 1. Correct HTTPS URL (and the port that is *not* GuestKit/Machina).
 2. Login instructions for your auth mode.
 3. Link to this customer package: `docs/customer/README.md`.
-4. Optional: the [Feature Guide](../zyrion-customer-feature-guide.md).
 
 ## Health checks
 
