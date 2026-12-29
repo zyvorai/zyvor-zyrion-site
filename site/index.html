@@ -46,7 +46,7 @@
   <p class="tagline">Every VM. One control plane.</p>
   <p class="promise"><strong>See every VM. Move it, secure it, cost it. From one place.</strong> The visual control plane for KubeVirt virtual machines and Kubernetes infrastructure. A web dashboard, a terminal UI, a CLI and an API, all driven by one engine, so they always agree.</p>
   <p class="cta"><a class="btn primary" href="#start">Install with Helm</a><a class="textlink" href="#features">See the features</a></p>
-  <p class="fine">Preview · Helm chart and container image are public · no signed release yet · Mac app: macOS 27, notarized</p>
+  <p class="fine">Preview · Zyrion Helm chart and image not published yet · no signed release · Mac app: macOS 27, notarized</p>
   <figure class="shot hero-shot"><picture><img src="assets/img/hero-img-dark-1200.webp" srcset="assets/img/hero-img-dark-1200.webp 1200w, assets/img/hero-img-dark-1800.webp 1800w" sizes="(min-width:1080px) 1040px, 100vw" width="1920" height="1000" alt="The Zyvor Zyrion Home page in the dark theme: fleet health, machines running, node count, monthly cost and quick actions." fetchpriority="high" decoding="async"></picture><figcaption>Home, dark theme. Real capture from a Zyvor Zyrion lab: a small single-node cluster with a few test VMs, so counts are modest. Names and console previews are blurred.</figcaption></figure>
 </section>
 
@@ -78,8 +78,8 @@
 
 <section class="specs" id="specs" aria-labelledby="specs-h">
   <h2 id="specs-h">Requirements.</h2>
-  <dl class="specs-grid"><div class="spec"><dt>Cluster</dt><dd>Kubernetes with KubeVirt<small>CDI for image import.</small></dd></div><div class="spec"><dt>Tooling</dt><dd>helm 3.8+ and kubectl<small>helm 3.8+ for OCI chart support.</small></dd></div><div class="spec"><dt>Optional</dt><dd>Integrations<small>Velero, Cilium, PacketWolf / Netra, an OIDC, SAML or LDAP provider.</small></dd></div><div class="spec"><dt>Mac app</dt><dd>macOS 27<small>Signed with a Developer ID and notarized by Apple.</small></dd></div><div class="spec"><dt>Status</dt><dd>Preview<small>The Helm chart and container image are public. There is no signed release yet.</small></dd></div><div class="spec"><dt>Licence</dt><dd>Zyvor Zyrion EULA<small>No open-source licence is granted.</small></dd></div></dl>
-  <div class="limit" role="note"><h3>Preview, stated plainly</h3><p>The Helm chart and the container image are public so you can try Zyvor Zyrion, but there is <b>no signed release yet</b>: no checksums, signatures or SBOM. Where a feature is partial, the product and its docs say so. In the Mac app, write actions, both consoles, notifications, Shortcuts actions and the certificate trust prompt have not yet been tried against a live server (they are unit-tested and compile). Details: <a href="docs/macos/">Mac app</a>.</p></div>
+  <dl class="specs-grid"><div class="spec"><dt>Cluster</dt><dd>Kubernetes with KubeVirt<small>CDI for image import.</small></dd></div><div class="spec"><dt>Tooling</dt><dd>helm 3.8+ and kubectl<small>helm 3.8+ for OCI chart support.</small></dd></div><div class="spec"><dt>Optional</dt><dd>Integrations<small>Velero, Cilium, PacketWolf / Netra, an OIDC, SAML or LDAP provider.</small></dd></div><div class="spec"><dt>Mac app</dt><dd>macOS 27<small>Signed with a Developer ID and notarized by Apple.</small></dd></div><div class="spec"><dt>Status</dt><dd>Preview<small>The Zyrion Helm chart and container image are not published yet. There is no signed release.</small></dd></div><div class="spec"><dt>Licence</dt><dd>Zyvor Production Licence v2.0<small>With the Free Use Addendum. No open-source licence is granted.</small></dd></div></dl>
+  <div class="limit" role="note"><h3>Preview, stated plainly</h3><p>The Zyrion Helm chart and container image are not published yet, and there is <b>no signed release</b>: release bundles come with <code>SHA256SUMS</code>, with no signatures or SBOM. Where a feature is partial, the product and its docs say so. In the Mac app, write actions, both consoles, notifications, Shortcuts actions and the certificate trust prompt have not yet been tried against a live server (they are unit-tested and compile). Details: <a href="docs/macos/">Mac app</a>.</p></div>
 </section>
 
 <section class="steps" id="start" aria-labelledby="steps-h">
@@ -87,8 +87,10 @@
   <p><strong>Not published yet: the Zyrion chart and image arrive with the next release, so these install commands do not work until then.</strong></p>
   <ol><li><h3>Install the chart</h3><p>You need a Kubernetes cluster with KubeVirt, <code>helm</code> 3.8+ and <code>kubectl</code>. The chart pulls <code>ghcr.io/zyvorai/zyrion-web</code> and refuses to install without an admin password.</p></li><li><h3>Open the dashboard</h3><p>It serves HTTPS out of the box with a self-signed certificate (valid ten years, reused on upgrade), so browsers warn until you bring your own.</p></li><li><h3>Sign in as admin</h3><p>Use the password you set. Authentication is on by default. Next: <a href="docs/customer/getting-started/">Getting started</a>, <a href="docs/customer/admin-basics/">Admin basics</a>.</p></li></ol>
   <div class="sha"><p>Kubernetes (Helm, OCI)</p><pre><code>helm install zyrion oci://ghcr.io/zyvorai/charts/zyrion --version 0.5.1 \
+  --namespace zyrion --create-namespace \
+  --set config.dataVolumeType=pvc \
   --set-string config.localAuth.adminPassword=YOUR_PASSWORD
-kubectl port-forward svc/zyrion 5050     # then open https://localhost:5050</code></pre></div>
+kubectl -n zyrion port-forward svc/zyrion 5050     # then open https://localhost:5050</code></pre></div>
 <div class="cards" style="margin-top:24px">
 <div class="card"><h3>Container image</h3><p><code>ghcr.io/zyvorai/zyrion-web</code>. The chart pulls it for you. Air-gapped clusters: <a href="docs/AIR_GAPPED_INSTALL/">air-gapped install</a>.</p></div>
 <div class="card"><h3>Mac app</h3><p>A native SwiftUI client for a running Zyvor Zyrion server. Requires macOS 27. Signed with a Developer ID and notarized by Apple. The download is not published at present; ask <a href="mailto:sales@zyvor.dev">sales@zyvor.dev</a>. Read the <a href="docs/macos/">Mac app guide</a>.</p></div>
@@ -100,17 +102,17 @@ kubectl port-forward svc/zyrion 5050     # then open https://localhost:5050</cod
 <section class="pricing" id="licence" aria-labelledby="pricing-h">
   <div class="inner">
   <h2 id="pricing-h" style="text-align:left">Licence.</h2>
-  <p class="lead">Zyvor Zyrion is distributed under the Zyvor Zyrion EULA. The licence text will be added before the first release. It covers the Mac app too. No open-source licence is granted to any part of it.</p>
-<p class="lead">Price: INR 2,20,999 per node per year incl. 18% GST in India (about US$2,230 excl. tax outside India). A free 30-day trial (proof of concept) is available: write to <a href="mailto:sales@zyvor.dev?subject=Zyrion%20OS%20proof%20of%20concept">sales@zyvor.dev</a>.</p>
+  <p class="lead">Free on up to 3 nodes for your own use, production included, and free to evaluate for 60 days on any number of nodes (not for production). Anything else needs a paid order. The terms are the <a href="https://github.com/zyvorai/zyvor-zyrion-site/blob/main/LICENSE">Zyvor Production Licence v2.0</a> with the <a href="https://github.com/zyvorai/zyvor-zyrion-site/blob/main/FREE-USE-ADDENDUM.md">Free Use Addendum</a>. No open-source licence is granted.</p>
+<p class="lead">Price: INR 2,20,999 per node per year incl. 18% GST in India (about US$2,230 excl. tax outside India). A free 30-day trial (proof of concept) is available: write to <a href="mailto:sales@zyvor.dev?subject=Zyvor%20Zyrion%20proof%20of%20concept">sales@zyvor.dev</a>.</p>
 <p class="fine">Prices: INR incl. 18% GST in India; US dollars excl. tax elsewhere (VAT, GST or sales tax added where applicable). Pay online by UPI, card or netbanking; international cards work (charged in rupees); or request a US-dollar invoice by bank transfer. Custom pricing: contact sales@zyvor.dev.</p>
-<p class="cta"><a class="btn primary" href="https://zyvor.dev/buy" rel="noopener">Buy Zyvor Zyrion</a><a class="btn ghost" href="mailto:sales@zyvor.dev?subject=Zyrion%20OS%2030-day%20trial">Start 30-day trial</a></p>
+<p class="cta"><a class="btn primary" href="https://zyvor.dev/buy" rel="noopener">Buy Zyvor Zyrion</a><a class="btn ghost" href="mailto:sales@zyvor.dev?subject=Zyvor%20Zyrion%2030-day%20trial">Start 30-day trial</a></p>
 <p class="fine">This repository distributes binaries, container images, the Helm chart and documentation. It contains no source code. Commercial licensing and permissions: <a href="mailto:sales@zyvor.dev">sales@zyvor.dev</a>. <a href="https://github.com/zyvorai/zyvor-zyrion-site/blob/main/LICENSE">LICENSE</a>.</p>
   </div>
 </section>
 
 <section class="faq" id="faq" aria-labelledby="faq-h">
   <h2 id="faq-h">Questions, answered.</h2>
-  <details><summary>Is Zyvor Zyrion ready for production?</summary><p>It is a preview. The Helm chart and the container image are public so you can try it, but there is no signed release yet. Where a feature is partial, the product and its docs say so.</p></details>
+  <details><summary>Is Zyvor Zyrion ready for production?</summary><p>It is a preview. The Zyrion Helm chart and container image are not published yet, and there is no signed release. Where a feature is partial, the product and its docs say so.</p></details>
 <details><summary>What do I need to run it?</summary><p>A Kubernetes cluster with KubeVirt (and CDI for image import), plus <code>helm</code> 3.8+ and <code>kubectl</code>. Zyvor Zyrion uses KubeVirt and CDI custom resources and subresources first, rather than shelling out to <code>virtctl</code>.</p></details>
 <details><summary>Can I try it without installing?</summary><p>The public demo is unavailable at present. Ask <a href="mailto:sales@zyvor.dev">sales@zyvor.dev</a> for a walkthrough, a 30-day trial key or a proof of concept.</p></details>
 <details><summary>How do users sign in?</summary><p>Local, LDAP, SAML and OIDC sign-in, with SCIM v2 provisioning and WebAuthn security keys. Authentication is on by default.</p></details>
@@ -123,7 +125,7 @@ kubectl port-forward svc/zyrion 5050     # then open https://localhost:5050</cod
 <footer class="footer">
   <p><strong>Zyvor Zyrion</strong> · Binaries, images, Helm chart and docs. No source code.</p>
   <p class="links"><a href="docs/">Docs</a><a href="https://github.com/zyvorai/zyvor-zyrion-site/releases">Releases</a><a href="docs/customer/install/">Install</a><a href="https://github.com/zyvorai/zyvor-zyrion-site">GitHub</a><a href="https://github.com/zyvorai/zyvor-zyrion-site/blob/main/LICENSE">LICENSE</a><a href="https://github.com/zyvorai/zyvor-zyrion-site/blob/main/SECURITY.md">SECURITY</a><a href="mailto:sales@zyvor.dev">sales@zyvor.dev</a></p>
-  <p>© ZYVORAI LABS PRIVATE LIMITED · <a href="https://zyvor.dev">zyvor.dev</a> · Zyvor Zyrion EULA</p>
+  <p>© ZYVORAI LABS PRIVATE LIMITED · <a href="https://zyvor.dev">zyvor.dev</a> · Zyvor Production Licence v2.0</p>
 </footer>
 </body>
 </html>
