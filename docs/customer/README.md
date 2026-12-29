@@ -22,7 +22,7 @@
   REST + WS API  →  /api/v1 (OpenAPI in Developer Center)
 ```
 
-The terminal UI and CLI are not published as downloads yet; see the [install guide](install.md#what-you-can-download-today).
+The terminal UI and CLI are in the 0.5.1 Linux bundles, under the earlier names `zeus-os` and `zeus-os-cli`; see the [install guide](install.md#what-you-can-download-today).
 
 Zyvor Zyrion operates what is already running on Kubernetes + KubeVirt. VMware import / conversion lives in sibling products (**Transiva**, **h2kvm**); Zyrion links out to those engines from Migrations / Migration Factory.
 

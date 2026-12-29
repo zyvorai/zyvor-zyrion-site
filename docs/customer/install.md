@@ -2,7 +2,7 @@
 
 > **Not published yet: the Zyrion chart and image arrive with the next release, so these install commands do not work until then.**
 
-This page covers the Helm chart `oci://ghcr.io/zyvorai/charts/zyrion`, version 0.5.1 (0.3.0 is also still available).
+This page covers the Helm chart `oci://ghcr.io/zyvorai/charts/zyrion`, version 0.5.1 (not published yet; see [What you can download today](#what-you-can-download-today)).
 
 ## Prerequisites
 

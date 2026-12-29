@@ -6,6 +6,8 @@ Read the prerequisites in [Install, upgrade and uninstall](customer/install.md) 
 
 ## Carry the chart and image across
 
+> **Not published yet:** the Zyrion chart and image arrive with the next release, so the commands below that name them do not work until then.
+
 On a connected machine:
 
 ```bash

@@ -47,6 +47,8 @@ make harden-lab H=<host> U=<user>
 
 Wire into Zyrion (example):
 
+> **Not published yet:** the Zyrion chart and image arrive with the next release, so the commands below that name them do not work until then.
+
 ```bash
 TOKEN=$(ssh <user>@<host> 'cat ~/.kryton/lab.token')
 kubectl -n zyrion create secret generic zyrion-kryton-apikey \

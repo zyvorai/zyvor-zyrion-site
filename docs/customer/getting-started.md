@@ -94,7 +94,7 @@ Guide: [Cost Intelligence](pages/cost/cost-intelligence.md)
 
 ## 5. Optional: TUI and CLI
 
-Same cluster, different surfaces. Neither is published as a download yet (see the [install guide](install.md#what-you-can-download-today)); these examples apply if you have received the binaries:
+Same cluster, different surfaces. Both are in the 0.5.1 Linux bundles under the earlier names `zeus-os` and `zeus-os-cli` (see the [install guide](install.md#what-you-can-download-today)); the examples use the current names:
 
 ```bash
 # Terminal UI (k9s-style)

@@ -224,4 +224,4 @@ Covered by the [Zyvor Production Licence v2.0](LICENSE) with the
 [Free Use Addendum](FREE-USE-ADDENDUM.md). Those files are the terms; this is a summary.
 Earlier releases keep the licence they shipped with.
 
-Zyvor Zyrion itself is distributed under the Zyvor Zyrion EULA; no open-source licence is granted.
+No open-source licence is granted.

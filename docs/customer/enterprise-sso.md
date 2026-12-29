@@ -56,6 +56,8 @@ fallback — the login screen shows a toggle between the two, not a hidden URL.
        groupEditor: "zyrion-editors"
    ```
 
+   > **Not published yet:** the Zyrion chart and image arrive with the next release, so the commands below that name them do not work until then.
+
    ```bash
    helm upgrade zyrion oci://ghcr.io/zyvorai/charts/zyrion --version 0.5.1 \
      --namespace zyrion --reuse-values -f oidc-values.yaml
