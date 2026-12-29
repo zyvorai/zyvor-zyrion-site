@@ -4991,6 +4991,9 @@ make harden-lab H=&lt;host&gt; U=&lt;user&gt;
 # kubevirt API :9088, dockur lab :7088, token ~/.kryton/lab.token
 </code></pre>
 <p>Wire into Zyrion (example):</p>
+<blockquote>
+<p><strong>Not published yet:</strong> the Zyrion chart and image arrive with the next release, so the commands below that name them do not work until then.</p>
+</blockquote>
 <pre><code class="language-bash">TOKEN=$(ssh &lt;user&gt;@&lt;host&gt; 'cat ~/.kryton/lab.token')
 kubectl -n zyrion create secret generic zyrion-kryton-apikey \
   --from-literal=api-key=&quot;$TOKEN&quot; --dry-run=client -o yaml | kubectl apply -f -

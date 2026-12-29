@@ -4764,6 +4764,9 @@
 <p>For environments without outbound internet from the cluster.</p>
 <p>Read the prerequisites in <a href="../customer/install/">Install, upgrade and uninstall</a> first; KubeVirt and CDI must already run in the enclave.</p>
 <h2 id="carry-the-chart-and-image-across">Carry the chart and image across</h2>
+<blockquote>
+<p><strong>Not published yet:</strong> the Zyrion chart and image arrive with the next release, so the commands below that name them do not work until then.</p>
+</blockquote>
 <p>On a connected machine:</p>
 <pre><code class="language-bash">helm pull oci://ghcr.io/zyvorai/charts/zyrion --version 0.5.1          # writes zyrion-0.5.1.tgz
 docker pull --platform linux/amd64 ghcr.io/zyvorai/zyrion-web:0.5.1
